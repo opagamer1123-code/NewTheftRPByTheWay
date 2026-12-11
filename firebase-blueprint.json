@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Player profile and character info for Bloodline RP",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 64 },
+        "characterName": { "type": "string", "maxLength": 64 },
+        "role": { "type": "string", "enum": ["civilian", "police", "ems", "mechanic", "gangster", "business_owner"] },
+        "phone": { "type": "string", "maxLength": 32 },
+        "bio": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "email", "characterName", "role", "createdAt"]
+    },
+    "ServerSelection": {
+      "title": "Server Selection",
+      "description": "Selected RP server for player",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serverName": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["whitelist", "public", "priority"] },
+        "selectedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "serverName", "status", "selectedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/serverSelection/{selectionId}": {
+      "schema": { "$ref": "#/entities/ServerSelection" },
+      "description": "Player server selection subcollection"
+    }
+  }
+}

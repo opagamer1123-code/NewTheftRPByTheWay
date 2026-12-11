@@ -1,0 +1,9 @@
+{
+  "name": "Theft RP",
+  "description": "Theft RP - Grand Theft Auto Roleplay Community Server",
+  "capabilities": [],
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
