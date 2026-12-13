@@ -2,8 +2,25 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
     function isValidId(id) {
       return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidUsernameKey(key) {
+      return key is string && key.size() >= 3 && key.size() <= 32 && key.matches('^[a-z0-9_.\\-]+$');
     }
 
     function isSignedIn() {
@@ -18,29 +35,148 @@ service cloud.firestore {
       return isSignedInOwner(userId) && request.auth.token.email_verified == true;
     }
 
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email_verified == true && request.auth.token.email == 'opagamer1123@gmail.com') ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+         get(/databases/$(database)/documents/users/$(request.auth.uid)).data.staffRole in ['admin', 'owner'])
+      );
+    }
+
     function isValidStaffRole(val) {
       return val in ['owner', 'admin', 'helper', 'police_leader', 'player'];
     }
 
     function staffRoleUnchanged() {
-      return (!('staffRole' in request.resource.data) && !('staffRole' in resource.data)) ||
-             (('staffRole' in request.resource.data) && ('staffRole' in resource.data) &&
-              request.resource.data.staffRole == resource.data.staffRole);
+      return (!('staffRole' in incoming()) && !('staffRole' in existing())) ||
+             (('staffRole' in incoming()) && ('staffRole' in existing()) &&
+              incoming().staffRole == existing().staffRole);
+    }
+
+    function usernameUnchanged() {
+      return (!('username' in incoming()) && !('username' in existing())) ||
+             (('username' in incoming()) && ('username' in existing()) &&
+              incoming().username == existing().username);
+    }
+
+    function emailAllowedForOwner() {
+      return incoming().email == existing().email ||
+             (request.auth.token.email_verified == true && incoming().email == request.auth.token.email);
+    }
+
+    function isValidPrivacyMap(p) {
+      return p is map &&
+             p.keys().hasOnly(['showOnlineStatus', 'showCurrentActivity', 'viewProfile', 'postOnProfile', 'receiveDirectMessages', 'viewIdentities']) &&
+             (!('showOnlineStatus' in p) || p.showOnlineStatus is bool) &&
+             (!('showCurrentActivity' in p) || p.showCurrentActivity is bool) &&
+             (!('viewProfile' in p) || p.viewProfile in ['everyone', 'members', 'following', 'nobody']) &&
+             (!('postOnProfile' in p) || p.postOnProfile in ['everyone', 'members', 'following', 'nobody']) &&
+             (!('receiveDirectMessages' in p) || p.receiveDirectMessages in ['everyone', 'members', 'following', 'nobody']) &&
+             (!('viewIdentities' in p) || p.viewIdentities in ['everyone', 'members', 'following', 'nobody']);
+    }
+
+    function isValidPreferencesMap(pr) {
+      return pr is map &&
+             pr.keys().hasOnly(['timezone', 'autoWatchCreated', 'autoWatchInteracted', 'emailOnWatchedReply', 'showSignatures', 'alertOnReaction', 'alertOnMention', 'alertOnDirectMessage']) &&
+             (!('timezone' in pr) || (pr.timezone is string && pr.timezone.size() <= 64)) &&
+             (!('autoWatchCreated' in pr) || pr.autoWatchCreated is bool) &&
+             (!('autoWatchInteracted' in pr) || pr.autoWatchInteracted is bool) &&
+             (!('emailOnWatchedReply' in pr) || pr.emailOnWatchedReply is bool) &&
+             (!('showSignatures' in pr) || pr.showSignatures is bool) &&
+             (!('alertOnReaction' in pr) || pr.alertOnReaction is bool) &&
+             (!('alertOnMention' in pr) || pr.alertOnMention is bool) &&
+             (!('alertOnDirectMessage' in pr) || pr.alertOnDirectMessage is bool);
     }
 
     function isValidUserProfile(data) {
       return data.keys().hasAll(['uid', 'email', 'characterName', 'role', 'createdAt']) &&
-             data.keys().hasOnly(['uid', 'email', 'displayName', 'characterName', 'role', 'staffRole', 'phone', 'bio', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly([
+               'uid', 'email', 'username', 'displayName', 'characterName', 'nickname',
+               'role', 'staffRole', 'phone', 'bio', 'customTitle', 'location', 'website',
+               'gender', 'occupation', 'dobMonth', 'dobDay', 'dobYear',
+               'showBirthDate', 'showBirthYear',
+               'emailOnNews', 'emailOnActivity', 'emailOnDirectMessage',
+               'photoURL', 'avatarStoragePath', 'bannerURL', 'bannerStoragePath',
+               'signature', 'privacy', 'preferences',
+               'messagesCount', 'reactionScore', 'trophyPoints',
+               'createdAt', 'updatedAt'
+             ]) &&
              data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 &&
              data.email is string && data.email.size() > 0 && data.email.size() <= 256 &&
+             (!('username' in data) || (data.username is string && data.username.size() <= 64)) &&
              (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 64)) &&
              data.characterName is string && data.characterName.size() > 0 && data.characterName.size() <= 64 &&
+             (!('nickname' in data) || (data.nickname is string && data.nickname.size() > 0 && data.nickname.size() <= 64)) &&
              data.role in ['civilian', 'police', 'ems', 'mechanic', 'gangster', 'business_owner'] &&
              (!('staffRole' in data) || isValidStaffRole(data.staffRole)) &&
              (!('phone' in data) || (data.phone is string && data.phone.size() <= 32)) &&
              (!('bio' in data) || (data.bio is string && data.bio.size() <= 512)) &&
+             (!('customTitle' in data) || (data.customTitle is string && data.customTitle.size() <= 64)) &&
+             (!('location' in data) || (data.location is string && data.location.size() <= 96)) &&
+             (!('website' in data) || (data.website is string && data.website.size() <= 256)) &&
+             (!('gender' in data) || data.gender in ['not_specified', 'male', 'female', 'non_binary', 'other']) &&
+             (!('occupation' in data) || (data.occupation is string && data.occupation.size() <= 96)) &&
+             (!('dobMonth' in data) || (data.dobMonth is int && data.dobMonth >= 0 && data.dobMonth <= 12)) &&
+             (!('dobDay' in data) || (data.dobDay is int && data.dobDay >= 0 && data.dobDay <= 31)) &&
+             (!('dobYear' in data) || (data.dobYear is int && (data.dobYear == 0 || (data.dobYear >= 1900 && data.dobYear <= 2100)))) &&
+             (!('showBirthDate' in data) || data.showBirthDate is bool) &&
+             (!('showBirthYear' in data) || data.showBirthYear is bool) &&
+             (!('emailOnNews' in data) || data.emailOnNews is bool) &&
+             (!('emailOnActivity' in data) || data.emailOnActivity is bool) &&
+             (!('emailOnDirectMessage' in data) || data.emailOnDirectMessage is bool) &&
+             (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1024)) &&
+             (!('avatarStoragePath' in data) || (data.avatarStoragePath is string && data.avatarStoragePath.size() <= 256)) &&
+             (!('bannerURL' in data) || (data.bannerURL is string && data.bannerURL.size() <= 1024)) &&
+             (!('bannerStoragePath' in data) || (data.bannerStoragePath is string && data.bannerStoragePath.size() <= 256)) &&
+             (!('signature' in data) || (data.signature is string && data.signature.size() <= 500)) &&
+             (!('privacy' in data) || isValidPrivacyMap(data.privacy)) &&
+             (!('preferences' in data) || isValidPreferencesMap(data.preferences)) &&
+             (!('messagesCount' in data) || (data.messagesCount is int && data.messagesCount >= 0)) &&
+             (!('reactionScore' in data) || (data.reactionScore is int && data.reactionScore >= 0)) &&
+             (!('trophyPoints' in data) || (data.trophyPoints is int && data.trophyPoints >= 0)) &&
              data.createdAt is timestamp &&
              (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll(['uid', 'username', 'usernameLower', 'updatedAt']) &&
+             data.keys().hasOnly(['uid', 'username', 'usernameLower', 'nickname', 'customTitle', 'photoURL', 'bannerURL', 'location', 'website', 'occupation', 'signature', 'updatedAt']) &&
+             data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 &&
+             data.username is string && data.username.size() > 0 && data.username.size() <= 64 &&
+             data.usernameLower is string && data.usernameLower.size() > 0 && data.usernameLower.size() <= 64 &&
+             (!('nickname' in data) || (data.nickname is string && data.nickname.size() <= 64)) &&
+             (!('customTitle' in data) || (data.customTitle is string && data.customTitle.size() <= 64)) &&
+             (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 1024)) &&
+             (!('bannerURL' in data) || (data.bannerURL is string && data.bannerURL.size() <= 1024)) &&
+             (!('location' in data) || (data.location is string && data.location.size() <= 96)) &&
+             (!('website' in data) || (data.website is string && data.website.size() <= 256)) &&
+             (!('occupation' in data) || (data.occupation is string && data.occupation.size() <= 96)) &&
+             (!('signature' in data) || (data.signature is string && data.signature.size() <= 500)) &&
+             data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameDoc(data) {
+      return data.keys().hasAll(['uid', 'username', 'reservedAt']) &&
+             data.keys().hasOnly(['uid', 'username', 'reservedAt']) &&
+             data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 &&
+             data.username is string && data.username.size() >= 3 && data.username.size() <= 64 &&
+             data.reservedAt is timestamp;
+    }
+
+    function isValidUsernameRequest(data) {
+      return data.keys().hasAll(['userId', 'currentUsername', 'requestedUsername', 'requestedUsernameLower', 'status', 'createdAt', 'updatedAt']) &&
+             data.keys().hasOnly(['userId', 'currentUsername', 'requestedUsername', 'requestedUsernameLower', 'reason', 'status', 'reviewedBy', 'reviewNote', 'reviewedAt', 'createdAt', 'updatedAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.currentUsername is string && data.currentUsername.size() > 0 && data.currentUsername.size() <= 64 &&
+             data.requestedUsername is string && data.requestedUsername.size() >= 3 && data.requestedUsername.size() <= 25 &&
+             isValidUsernameKey(data.requestedUsernameLower) &&
+             (!('reason' in data) || (data.reason is string && data.reason.size() <= 240)) &&
+             data.status in ['pending', 'approved', 'rejected'] &&
+             (!('reviewedBy' in data) || (data.reviewedBy is string && data.reviewedBy.size() <= 128)) &&
+             (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 240)) &&
+             (!('reviewedAt' in data) || data.reviewedAt is timestamp) &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp;
     }
 
     function isValidServerSelection(data) {
@@ -52,9 +188,56 @@ service cloud.firestore {
              data.selectedAt is timestamp;
     }
 
-    // Default deny catch-all
-    match /{document=**} {
-      allow read, write: if false;
+    function isValidAlert(data) {
+      return data.keys().hasAll(['userId', 'type', 'title', 'message', 'read', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'type', 'title', 'message', 'read', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.type in ['username_approved', 'username_rejected', 'security', 'system', 'social'] &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 120 &&
+             data.message is string && data.message.size() > 0 && data.message.size() <= 400 &&
+             data.read is bool &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidBookmark(data) {
+      return data.keys().hasAll(['userId', 'title', 'url', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'title', 'url', 'note', 'label', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.title is string && data.title.size() > 0 && data.title.size() <= 140 &&
+             data.url is string && data.url.size() > 0 && data.url.size() <= 256 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 240)) &&
+             (!('label' in data) || (data.label is string && data.label.size() <= 40)) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidDirectMessage(data) {
+      return data.keys().hasAll(['userId', 'participant', 'subject', 'body', 'direction', 'read', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'participant', 'subject', 'body', 'direction', 'read', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.participant is string && data.participant.size() > 0 && data.participant.size() <= 64 &&
+             data.subject is string && data.subject.size() > 0 && data.subject.size() <= 140 &&
+             data.body is string && data.body.size() > 0 && data.body.size() <= 1000 &&
+             data.direction in ['sent', 'received'] &&
+             data.read is bool &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidRelation(data) {
+      return data.keys().hasAll(['userId', 'targetUsername', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'targetUsername', 'note', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.targetUsername is string && data.targetUsername.size() > 0 && data.targetUsername.size() <= 64 &&
+             (!('note' in data) || (data.note is string && data.note.size() <= 160)) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidActivity(data) {
+      return data.keys().hasAll(['userId', 'action', 'detail', 'createdAt']) &&
+             data.keys().hasOnly(['userId', 'action', 'detail', 'createdAt']) &&
+             data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+             data.action is string && data.action.size() > 0 && data.action.size() <= 80 &&
+             data.detail is string && data.detail.size() > 0 && data.detail.size() <= 240 &&
+             data.createdAt is timestamp;
     }
 
     // Read-only health check document for startup database connectivity verification
@@ -63,53 +246,226 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
+    // PII-free public profile lookup
+    match /publicProfiles/{userId} {
+      allow get: if isSignedIn() && isValidId(userId);
+      allow list: if false;
+      allow create: if (isSignedInOwner(userId) || isAdmin()) &&
+                      isValidId(userId) &&
+                      isValidPublicProfile(incoming()) &&
+                      incoming().uid == userId &&
+                      incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+                      isValidPublicProfile(incoming()) &&
+                      incoming().uid == existing().uid &&
+                      incoming().updatedAt == request.time &&
+                      (
+                        isAdmin() ||
+                        (isSignedInOwner(userId) &&
+                         incoming().username == existing().username &&
+                         incoming().usernameLower == existing().usernameLower)
+                      );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Unique lowercase username index for availability checks
+    match /usernames/{usernameKey} {
+      allow get: if isSignedIn() && isValidUsernameKey(usernameKey);
+      allow list: if false;
+      allow create: if isValidUsernameKey(usernameKey) &&
+                      isValidUsernameDoc(incoming()) &&
+                      incoming().reservedAt == request.time &&
+                      (
+                        isAdmin() ||
+                        (isSignedIn() && incoming().uid == request.auth.uid)
+                      );
+      allow update, delete: if isAdmin() && isValidUsernameKey(usernameKey);
+    }
+
+    // Administrator-approved username change requests
+    match /usernameChangeRequests/{requestId} {
+      allow get: if isSignedIn() && isValidId(requestId) &&
+                   (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() &&
+                    (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isSignedIn() &&
+                      isValidId(requestId) &&
+                      isValidUsernameRequest(incoming()) &&
+                      incoming().userId == request.auth.uid &&
+                      incoming().status == 'pending' &&
+                      !('reviewedBy' in incoming()) &&
+                      !('reviewedAt' in incoming()) &&
+                      incoming().createdAt == request.time &&
+                      incoming().updatedAt == request.time;
+      allow update: if isAdmin() &&
+                      isValidId(requestId) &&
+                      isValidUsernameRequest(incoming()) &&
+                      existing().status == 'pending' &&
+                      incoming().status in ['approved', 'rejected'] &&
+                      incoming().userId == existing().userId &&
+                      incoming().currentUsername == existing().currentUsername &&
+                      incoming().requestedUsername == existing().requestedUsername &&
+                      incoming().requestedUsernameLower == existing().requestedUsernameLower &&
+                      incoming().createdAt == existing().createdAt &&
+                      incoming().reviewedBy == request.auth.uid &&
+                      incoming().reviewedAt == request.time &&
+                      incoming().updatedAt == request.time &&
+                      incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewedBy', 'reviewNote', 'reviewedAt', 'updatedAt']);
+      allow delete: if isValidId(requestId) &&
+                      (isAdmin() || (isSignedIn() && existing().userId == request.auth.uid && existing().status == 'pending'));
+    }
+
     match /users/{userId} {
-      allow get: if isSignedInOwner(userId) && isValidId(userId);
+      allow get: if isValidId(userId) && (isSignedInOwner(userId) || isAdmin());
       allow list: if false; // PII isolation - no blanket listing
 
       // Allow signed-in user to create their own profile before email verification.
-      // createdAt must equal request.time on create; staffRole can never be written by users.
+      // staffRole can never be set by users; createdAt must equal request.time.
       allow create: if isSignedInOwner(userId) &&
                       isValidId(userId) &&
-                      request.resource.data.uid == request.auth.uid &&
-                      isValidUserProfile(request.resource.data) &&
-                      !('staffRole' in request.resource.data) &&
-                      request.resource.data.createdAt == request.time &&
-                      (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt == request.time);
+                      incoming().uid == request.auth.uid &&
+                      isValidUserProfile(incoming()) &&
+                      !('staffRole' in incoming()) &&
+                      !('messagesCount' in incoming()) &&
+                      !('reactionScore' in incoming()) &&
+                      !('trophyPoints' in incoming()) &&
+                      incoming().createdAt == request.time &&
+                      (!('updatedAt' in incoming()) || incoming().updatedAt == request.time);
 
-      // Keep createdAt and staffRole unchanged on update; require updatedAt == request.time.
-      allow update: if isSignedInOwner(userId) &&
-                      isValidId(userId) &&
-                      isValidUserProfile(request.resource.data) &&
-                      request.resource.data.uid == resource.data.uid &&
-                      request.resource.data.email == resource.data.email &&
-                      request.resource.data.createdAt == resource.data.createdAt &&
-                      request.resource.data.updatedAt == request.time &&
-                      staffRoleUnchanged() &&
-                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'characterName', 'role', 'phone', 'bio', 'updatedAt']);
+      // Action-based update: Owner edits allowed account/profile fields (never staffRole or username);
+      // Admin can approve username changes or manage staffRole/stats.
+      allow update: if isValidId(userId) &&
+                      isValidUserProfile(incoming()) &&
+                      incoming().uid == existing().uid &&
+                      incoming().createdAt == existing().createdAt &&
+                      incoming().updatedAt == request.time &&
+                      (
+                        (isSignedInOwner(userId) &&
+                         staffRoleUnchanged() &&
+                         usernameUnchanged() &&
+                         emailAllowedForOwner() &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'email', 'displayName', 'characterName', 'nickname', 'role',
+                           'phone', 'bio', 'customTitle', 'location', 'website',
+                           'gender', 'occupation', 'dobMonth', 'dobDay', 'dobYear',
+                           'showBirthDate', 'showBirthYear',
+                           'emailOnNews', 'emailOnActivity', 'emailOnDirectMessage',
+                           'photoURL', 'avatarStoragePath', 'bannerURL', 'bannerStoragePath',
+                           'signature', 'privacy', 'preferences', 'updatedAt'
+                         ])) ||
+                        (isAdmin() &&
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'username', 'displayName', 'staffRole',
+                           'messagesCount', 'reactionScore', 'trophyPoints', 'updatedAt'
+                         ]))
+                      );
 
       allow delete: if isVerifiedOwner(userId) && isValidId(userId);
 
       match /serverSelection/{selectionId} {
         allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(selectionId);
-        allow list: if isSignedInOwner(userId) && resource.data.userId == request.auth.uid;
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
 
         allow create: if isSignedInOwner(userId) &&
                         isValidId(userId) &&
                         isValidId(selectionId) &&
-                        request.resource.data.userId == request.auth.uid &&
-                        isValidServerSelection(request.resource.data) &&
-                        request.resource.data.selectedAt == request.time;
+                        incoming().userId == request.auth.uid &&
+                        isValidServerSelection(incoming()) &&
+                        incoming().selectedAt == request.time;
 
         allow update: if isSignedInOwner(userId) &&
                         isValidId(userId) &&
                         isValidId(selectionId) &&
-                        isValidServerSelection(request.resource.data) &&
-                        request.resource.data.userId == resource.data.userId &&
-                        request.resource.data.selectedAt == resource.data.selectedAt &&
-                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['serverName', 'status']);
+                        isValidServerSelection(incoming()) &&
+                        incoming().userId == existing().userId &&
+                        incoming().selectedAt == existing().selectedAt &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['serverName', 'status']);
 
         allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidId(selectionId);
+      }
+
+      match /alerts/{alertId} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(alertId);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if (isAdmin() || isSignedInOwner(userId)) &&
+                        isValidId(userId) && isValidId(alertId) &&
+                        isValidAlert(incoming()) &&
+                        incoming().userId == userId &&
+                        incoming().createdAt == request.time;
+        allow update: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidId(alertId) &&
+                        isValidAlert(incoming()) &&
+                        incoming().userId == existing().userId &&
+                        incoming().createdAt == existing().createdAt &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidId(alertId);
+      }
+
+      match /reactions/{reactionId} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(reactionId);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create, delete: if isAdmin() && isValidId(userId) && isValidId(reactionId);
+      }
+
+      match /bookmarks/{bookmarkId} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(bookmarkId);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidId(bookmarkId) &&
+                        isValidBookmark(incoming()) &&
+                        incoming().userId == request.auth.uid &&
+                        incoming().createdAt == request.time;
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidId(bookmarkId);
+      }
+
+      match /directMessages/{messageId} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(messageId);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidId(messageId) &&
+                        isValidDirectMessage(incoming()) &&
+                        incoming().userId == request.auth.uid &&
+                        incoming().createdAt == request.time;
+        allow update: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidId(messageId) &&
+                        isValidDirectMessage(incoming()) &&
+                        incoming().userId == existing().userId &&
+                        incoming().createdAt == existing().createdAt &&
+                        incoming().diff(existing()).affectedKeys().hasOnly(['read']);
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidId(messageId);
+      }
+
+      match /following/{targetKey} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidUsernameKey(targetKey);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidUsernameKey(targetKey) &&
+                        isValidRelation(incoming()) &&
+                        incoming().userId == request.auth.uid &&
+                        incoming().createdAt == request.time;
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidUsernameKey(targetKey);
+      }
+
+      match /ignoring/{targetKey} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidUsernameKey(targetKey);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidUsernameKey(targetKey) &&
+                        isValidRelation(incoming()) &&
+                        incoming().userId == request.auth.uid &&
+                        incoming().createdAt == request.time;
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidUsernameKey(targetKey);
+      }
+
+      match /activity/{activityId} {
+        allow get: if isSignedInOwner(userId) && isValidId(userId) && isValidId(activityId);
+        allow list: if isSignedInOwner(userId) && existing().userId == request.auth.uid;
+        allow create: if isSignedInOwner(userId) &&
+                        isValidId(userId) && isValidId(activityId) &&
+                        isValidActivity(incoming()) &&
+                        incoming().userId == request.auth.uid &&
+                        incoming().createdAt == request.time;
+        allow delete: if isSignedInOwner(userId) && isValidId(userId) && isValidId(activityId);
       }
     }
   }

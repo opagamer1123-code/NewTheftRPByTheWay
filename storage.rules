@@ -1,0 +1,34 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // Default deny catch-all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedInOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidImageType() {
+      return request.resource.contentType.matches('image/(jpeg|png|webp|gif)');
+    }
+
+    // User profile avatars (max 2 MB, owner write/delete only)
+    match /users/{userId}/avatar/{fileName} {
+      allow read: if true;
+      allow write: if isSignedInOwner(userId) &&
+                     (request.resource == null ||
+                      (request.resource.size <= 2 * 1024 * 1024 && isValidImageType()));
+    }
+
+    // User profile banners (max 5 MB, owner write/delete only)
+    match /users/{userId}/banner/{fileName} {
+      allow read: if true;
+      allow write: if isSignedInOwner(userId) &&
+                     (request.resource == null ||
+                      (request.resource.size <= 5 * 1024 * 1024 && isValidImageType()));
+    }
+  }
+}

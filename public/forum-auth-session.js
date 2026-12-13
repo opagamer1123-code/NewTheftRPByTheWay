@@ -58,6 +58,7 @@ export function buildForumUserViewModel({ authUser, profileData = null } = {}) {
 
   const email = String(authUser.email || profileData?.email || '').trim();
   const explicitName = String(
+    profileData?.username ||
     profileData?.characterName ||
     profileData?.displayName ||
     authUser.displayName ||

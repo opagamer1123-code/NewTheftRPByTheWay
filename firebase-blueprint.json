@@ -2,21 +2,96 @@
   "entities": {
     "UserProfile": {
       "title": "User Profile",
-      "description": "Player profile and character info for Theft RP",
+      "description": "Private account and character record for Grand RolePlay / Theft RP",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "username": { "type": "string", "maxLength": 64 },
         "displayName": { "type": "string", "maxLength": 64 },
         "characterName": { "type": "string", "maxLength": 64 },
+        "nickname": { "type": "string", "maxLength": 64 },
         "role": { "type": "string", "enum": ["civilian", "police", "ems", "mechanic", "gangster", "business_owner"] },
-        "staffRole": { "type": "string", "enum": ["owner", "admin", "helper", "police_leader", "player"], "description": "Server-assigned staff permission level; never client-writable" },
+        "staffRole": { "type": "string", "enum": ["owner", "admin", "helper", "police_leader", "player"], "description": "Admin-assigned role; never client-writable by standard users" },
         "phone": { "type": "string", "maxLength": 32 },
         "bio": { "type": "string", "maxLength": 512 },
+        "customTitle": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 96 },
+        "website": { "type": "string", "maxLength": 256 },
+        "gender": { "type": "string", "enum": ["not_specified", "male", "female", "non_binary", "other"] },
+        "occupation": { "type": "string", "maxLength": 96 },
+        "dobMonth": { "type": "integer" },
+        "dobDay": { "type": "integer" },
+        "dobYear": { "type": "integer" },
+        "showBirthDate": { "type": "boolean" },
+        "showBirthYear": { "type": "boolean" },
+        "emailOnNews": { "type": "boolean" },
+        "emailOnActivity": { "type": "boolean" },
+        "emailOnDirectMessage": { "type": "boolean" },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "avatarStoragePath": { "type": "string", "maxLength": 256 },
+        "bannerURL": { "type": "string", "maxLength": 1024 },
+        "bannerStoragePath": { "type": "string", "maxLength": 256 },
+        "signature": { "type": "string", "maxLength": 500 },
+        "privacy": { "type": "object" },
+        "preferences": { "type": "object" },
+        "messagesCount": { "type": "integer" },
+        "reactionScore": { "type": "integer" },
+        "trophyPoints": { "type": "integer" },
         "createdAt": { "type": "timestamp" },
         "updatedAt": { "type": "timestamp" }
       },
       "required": ["uid", "email", "characterName", "role", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "Public Profile",
+      "description": "PII-free public profile metadata for member lookups",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 64 },
+        "usernameLower": { "type": "string", "maxLength": 64 },
+        "nickname": { "type": "string", "maxLength": 64 },
+        "customTitle": { "type": "string", "maxLength": 64 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "bannerURL": { "type": "string", "maxLength": 1024 },
+        "location": { "type": "string", "maxLength": 96 },
+        "website": { "type": "string", "maxLength": 256 },
+        "occupation": { "type": "string", "maxLength": 96 },
+        "signature": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "username", "usernameLower", "updatedAt"]
+    },
+    "UsernameReservation": {
+      "title": "Username Reservation",
+      "description": "Unique lowercase username reservation index",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 64 },
+        "reservedAt": { "type": "timestamp" }
+      },
+      "required": ["uid", "username", "reservedAt"]
+    },
+    "UsernameChangeRequest": {
+      "title": "Username Change Request",
+      "description": "Administrator-approved username rename request",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currentUsername": { "type": "string", "maxLength": 64 },
+        "requestedUsername": { "type": "string", "maxLength": 25 },
+        "requestedUsernameLower": { "type": "string", "maxLength": 32 },
+        "reason": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "reviewedBy": { "type": "string", "maxLength": 128 },
+        "reviewNote": { "type": "string", "maxLength": 240 },
+        "reviewedAt": { "type": "timestamp" },
+        "createdAt": { "type": "timestamp" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "currentUsername", "requestedUsername", "requestedUsernameLower", "status", "createdAt", "updatedAt"]
     },
     "ServerSelection": {
       "title": "Server Selection",
@@ -29,6 +104,86 @@
         "selectedAt": { "type": "timestamp" }
       },
       "required": ["userId", "serverName", "status", "selectedAt"]
+    },
+    "UserAlert": {
+      "title": "User Alert",
+      "description": "Account notification item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["username_approved", "username_rejected", "security", "system", "social"] },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "type", "title", "message", "read", "createdAt"]
+    },
+    "UserReaction": {
+      "title": "User Reaction",
+      "description": "Reaction received on forum content",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "fromUsername": { "type": "string", "maxLength": 64 },
+        "reactionType": { "type": "string", "enum": ["like", "love", "helpful", "haha"] },
+        "contentTitle": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "fromUsername", "reactionType", "contentTitle", "createdAt"]
+    },
+    "UserBookmark": {
+      "title": "User Bookmark",
+      "description": "Saved discussion or link bookmark",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "url": { "type": "string", "maxLength": 256 },
+        "note": { "type": "string", "maxLength": 240 },
+        "label": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "title", "url", "createdAt"]
+    },
+    "UserDirectMessage": {
+      "title": "User Direct Message",
+      "description": "User direct message entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "participant": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 1000 },
+        "direction": { "type": "string", "enum": ["sent", "received"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "participant", "subject", "body", "direction", "read", "createdAt"]
+    },
+    "UserRelation": {
+      "title": "User Relation",
+      "description": "Followed or ignored member reference",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "targetUsername": { "type": "string", "maxLength": 64 },
+        "note": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "targetUsername", "createdAt"]
+    },
+    "UserActivity": {
+      "title": "User Activity",
+      "description": "Account activity feed entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 80 },
+        "detail": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "action", "detail", "createdAt"]
     },
     "ConnectionCheck": {
       "title": "Connection Check",
@@ -44,11 +199,51 @@
     },
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "User profile document"
+      "description": "Private user account and profile document"
+    },
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "PII-free public profile document"
+    },
+    "/usernames/{usernameKey}": {
+      "schema": { "$ref": "#/entities/UsernameReservation" },
+      "description": "Unique lowercase username reservation document"
+    },
+    "/usernameChangeRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/UsernameChangeRequest" },
+      "description": "Pending and reviewed username change requests requiring admin approval"
     },
     "/users/{userId}/serverSelection/{selectionId}": {
       "schema": { "$ref": "#/entities/ServerSelection" },
       "description": "Player server selection subcollection"
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/UserAlert" },
+      "description": "User notifications and approval alerts"
+    },
+    "/users/{userId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/UserReaction" },
+      "description": "Reactions received by the user"
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/UserBookmark" },
+      "description": "User saved bookmarks"
+    },
+    "/users/{userId}/directMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/UserDirectMessage" },
+      "description": "User direct messages"
+    },
+    "/users/{userId}/following/{targetKey}": {
+      "schema": { "$ref": "#/entities/UserRelation" },
+      "description": "Members followed by the user"
+    },
+    "/users/{userId}/ignoring/{targetKey}": {
+      "schema": { "$ref": "#/entities/UserRelation" },
+      "description": "Members ignored by the user"
+    },
+    "/users/{userId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/UserActivity" },
+      "description": "User latest activity and news feed entries"
     }
   }
 }

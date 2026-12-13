@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Theft RP</title><meta name="description" content="Theft RP - Grand Theft Auto Roleplay Community Server"><meta property="og:title" content="Theft RP"><meta property="og:description" content="Theft RP - Grand Theft Auto Roleplay Community Server"><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@600;800&family=Montserrat:ital,wght@1,900&family=Permanent+Marker&display=swap"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, details p { color: #ffffff !important; }
-.side a, .side .btn{background:#30363D !important;color:#ffffff !important;border:1px solid #484f58 !important;border-radius:8px !important;padding:8px 14px !important;}</style></head><body>
+.side a, .side .btn{background:#30363D !important;color:#ffffff !important;border:1px solid #484f58 !important;border-radius:8px !important;padding:8px 14px !important;}</style><link rel="stylesheet" href="/account-system.css"></head><body>
 <style>
 /* Layout: highway-sign header, quick join steps, ticket desk, rules, FAQ */
 :root{--bg:#30363D;--panel:#21262d;--fg:#ffffff;--muted:#ffffff;--line:#3d3620;--sign:#16161b;--signfg:#d4af37;--accent:#d4af37;--onaccent:#101014;
@@ -1170,6 +1170,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     updateDoc,
     getDocFromServer
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { getStorage } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
   import {
     formatStaffRoleLabel,
@@ -1199,6 +1200,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       const app = initializeApp(firebaseConfig);
       const auth = getAuth(app);
       const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+      const storage = getStorage(app);
 
       function handleFirestoreError(error, operationType, path) {
         const errInfo = {
@@ -1347,6 +1349,21 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           $('dash-staff-role').value = formatStaffRoleLabel(data.staffRole);
         }
       }
+
+      window.__theftFirebase = {
+        app,
+        auth,
+        db,
+        storage,
+        getProfileData: () => currentProfileData,
+        applyLocalProfilePatch: (patch) => {
+          currentProfileData = { ...(currentProfileData || {}), ...(patch || {}) };
+          if (currentUser) {
+            populateDashboardFromProfile(currentUser, currentProfileData);
+            emitForumAuthState(currentUser, currentProfileData);
+          }
+        }
+      };
 
       window.__registerTheftUser = async ({
         email,
@@ -3588,6 +3605,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     }
     #forum-nav .forum-nav-dropdown-item {
       width: 100%;
+      box-sizing: border-box;
       display: flex;
       align-items: center;
       gap: 9px;
@@ -3598,6 +3616,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       font-size: 0.85rem;
       font-weight: 600;
       text-align: left;
+      text-decoration: none;
       cursor: pointer;
       transition: background-color 140ms ease;
     }
@@ -3790,7 +3809,13 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             </button>
             <div id="forum-nav-user-menu" class="forum-nav-dropdown" role="menu" hidden>
               <div id="forum-nav-user-menu-role" class="forum-nav-dropdown-head">Player</div>
-              <button type="button" id="forum-nav-open-dashboard" class="forum-nav-dropdown-item" role="menuitem">Account Dashboard</button>
+              <a href="#forum/account/profile" class="forum-nav-dropdown-item" role="menuitem">Your profile</a>
+              <a href="#forum/account/details" class="forum-nav-dropdown-item" role="menuitem">Account details</a>
+              <a href="#forum/account/security" class="forum-nav-dropdown-item" role="menuitem">Password and security</a>
+              <a href="#forum/account/privacy" class="forum-nav-dropdown-item" role="menuitem">Privacy</a>
+              <a href="#forum/account/preferences" class="forum-nav-dropdown-item" role="menuitem">Preferences</a>
+              <a href="#forum/account/bookmarks" class="forum-nav-dropdown-item" role="menuitem">Bookmarks</a>
+              <button type="button" id="forum-nav-open-dashboard" class="forum-nav-dropdown-item" role="menuitem">Character Dashboard</button>
               <button type="button" id="forum-nav-logout-btn" class="forum-nav-dropdown-item forum-nav-dropdown-item--danger" role="menuitem">Log out</button>
             </div>
           </div>
@@ -3800,7 +3825,8 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             </button>
             <div id="forum-nav-messages-menu" class="forum-nav-dropdown" role="region" aria-label="Messages" hidden>
               <div class="forum-nav-dropdown-head">Messages</div>
-              <p class="forum-nav-dropdown-empty">No new messages.</p>
+              <p class="forum-nav-dropdown-empty">View or search your direct messages.</p>
+              <a href="#forum/account/direct-messages" class="forum-nav-dropdown-item">Search direct messages</a>
             </div>
           </div>
           <div class="forum-nav-popover-anchor">
@@ -3809,7 +3835,8 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             </button>
             <div id="forum-nav-alerts-menu" class="forum-nav-dropdown" role="region" aria-label="Notifications" hidden>
               <div class="forum-nav-dropdown-head">Notifications</div>
-              <p class="forum-nav-dropdown-empty">No new notifications.</p>
+              <p class="forum-nav-dropdown-empty">Check your recent account alerts.</p>
+              <a href="#forum/account/alerts" class="forum-nav-dropdown-item">Show all alerts</a>
             </div>
           </div>
         </div>
@@ -4146,11 +4173,14 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       </section>
     </div>
   </main>
+  <section id="forum-account-page" aria-label="Account Management" hidden></section>
 </div>
 <script type="module">
   import { isForumRoute, isForumRulesRoute, shouldShowForumWelcomeBanner, getForumViewType } from '/forum-banner-visibility.js';
   import { formatFirebaseAuthError } from '/auth-account-helpers.js';
   import { getSidebarToggleLabel } from '/forum-auth-session.js';
+  import { parseAccountRoute } from '/account-system-helpers.js';
+  import { initAccountSystem } from '/account-system-ui.js';
   import {
     readLoginHiddenPreference,
     writeLoginHiddenPreference,
@@ -4313,13 +4343,15 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       search: window.location.search
     };
     const isForum = isForumRoute(loc);
+    const accountMatch = parseAccountRoute(loc);
+    const isAccountPage = Boolean(accountMatch.isAccountRoute);
     const isRulesPage = isForumRulesRoute(loc);
     const catMatch = extractForumCategorySlug(loc);
     const activeCategory = catMatch ? getGrandRpCategoryBySlug(catMatch.slug) : null;
     const isCategoryPage = Boolean(activeCategory);
-    const showWelcomeBanner = shouldShowForumWelcomeBanner(loc);
-    const forumViewType = getForumViewType(loc);
-    const isLoginPage = forumViewType === 'login' || forumViewType === 'signin' || forumViewType === 'sign-in';
+    const showWelcomeBanner = !isAccountPage && shouldShowForumWelcomeBanner(loc);
+    const forumViewType = isAccountPage ? 'account' : getForumViewType(loc);
+    const isLoginPage = !isAccountPage && (forumViewType === 'login' || forumViewType === 'signin' || forumViewType === 'sign-in');
     const homeNavEl = document.getElementById('home-navbar');
     const homeHeroEl = document.getElementById('home');
     const homeEl = document.getElementById('homepage-content');
@@ -4329,8 +4361,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     const forumRulesPageEl = document.getElementById('forum-rules-page');
     const forumCategoryPageEl = document.getElementById('forum-category-page');
     const forumLoginPageEl = document.getElementById('forum-login-page');
+    const forumAccountPageEl = document.getElementById('forum-account-page');
 
-    if (isForum) {
+    if (isForum || isAccountPage) {
       if (homeNavEl) homeNavEl.style.display = 'none';
       if (homeHeroEl) homeHeroEl.style.display = 'none';
       if (homeEl) homeEl.style.display = 'none';
@@ -4342,7 +4375,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         welcomeBannerEl.hidden = !showWelcomeBanner;
       }
       if (forumContentEl) {
-        forumContentEl.hidden = isRulesPage || isCategoryPage || isLoginPage;
+        forumContentEl.hidden = isRulesPage || isCategoryPage || isLoginPage || isAccountPage;
       }
       if (forumRulesPageEl) {
         forumRulesPageEl.hidden = !isRulesPage;
@@ -4356,7 +4389,13 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       if (forumLoginPageEl) {
         forumLoginPageEl.hidden = !isLoginPage;
       }
-      if (isRulesPage || isCategoryPage || isLoginPage) {
+      if (forumAccountPageEl) {
+        forumAccountPageEl.hidden = !isAccountPage;
+        if (isAccountPage && typeof window.__renderForumAccountPage === 'function') {
+          window.__renderForumAccountPage(accountMatch.slug);
+        }
+      }
+      if (isRulesPage || isCategoryPage || isLoginPage || isAccountPage) {
         window.scrollTo(0, 0);
       }
     } else {
@@ -4381,6 +4420,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       }
       if (forumLoginPageEl) {
         forumLoginPageEl.hidden = true;
+      }
+      if (forumAccountPageEl) {
+        forumAccountPageEl.hidden = true;
       }
     }
   }
@@ -4781,6 +4823,15 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       }
     }
 
+    popovers.forEach(({ menu }) => {
+      if (!menu) return;
+      menu.addEventListener('click', (e) => {
+        if (e.target.closest('a.forum-nav-dropdown-item')) {
+          closeAllPopovers();
+        }
+      });
+    });
+
     if (navOpenDashBtn) {
       navOpenDashBtn.addEventListener('click', () => {
         closeAllPopovers();
@@ -4788,13 +4839,19 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       });
     }
     if (profileDashBtn) {
-      profileDashBtn.addEventListener('click', () => openExistingAuthModal('login'));
+      profileDashBtn.addEventListener('click', () => {
+        window.location.hash = '#forum/account/details';
+      });
     }
     if (profileUsername) {
-      profileUsername.addEventListener('click', () => openExistingAuthModal('login'));
+      profileUsername.addEventListener('click', () => {
+        window.location.hash = '#forum/account/profile';
+      });
     }
     if (loginPageDashBtn) {
-      loginPageDashBtn.addEventListener('click', () => openExistingAuthModal('login'));
+      loginPageDashBtn.addEventListener('click', () => {
+        window.location.hash = '#forum/account/details';
+      });
     }
 
     if (navLogoutBtn) navLogoutBtn.addEventListener('click', performLogout);
@@ -4860,6 +4917,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     initForumLoginPage();
     initForumAuthSessionUI();
     initGrandRolePlayCategory();
+    initAccountSystem();
 
     // Wrap homepage contents once
     if (!document.getElementById('homepage-content')) {
