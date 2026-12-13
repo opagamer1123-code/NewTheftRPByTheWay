@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   isForumRoute,
+  isForumRulesRoute,
   getForumViewType,
   shouldShowForumWelcomeBanner
 } from './forum-banner-visibility.js';
@@ -17,8 +18,26 @@ test('shows welcome banner on main Forum homepage routes', () => {
 
   for (const loc of forumHomeCases) {
     assert.equal(isForumRoute(loc), true, `Expected forum route for ${JSON.stringify(loc)}`);
+    assert.equal(isForumRulesRoute(loc), false);
     assert.equal(getForumViewType(loc), 'forum-home');
     assert.equal(shouldShowForumWelcomeBanner(loc), true);
+  }
+});
+
+test('recognizes dedicated Server and Forum Rules routes without showing welcome banner', () => {
+  const rulesCases = [
+    { pathname: '/', hash: '#forum/rules' },
+    { pathname: '/', hash: '#forum/rules/' },
+    { pathname: '/forum/rules', hash: '' },
+    { pathname: '/', hash: '#forum/server-and-forum-rules' },
+    { pathname: '/forum/server-and-forum-rules', hash: '' }
+  ];
+
+  for (const loc of rulesCases) {
+    assert.equal(isForumRoute(loc), true, `Expected forum route for ${JSON.stringify(loc)}`);
+    assert.equal(isForumRulesRoute(loc), true, `Expected forum rules route for ${JSON.stringify(loc)}`);
+    assert.equal(getForumViewType(loc), 'forum-rules');
+    assert.equal(shouldShowForumWelcomeBanner(loc), false);
   }
 });
 

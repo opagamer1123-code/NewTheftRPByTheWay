@@ -2261,6 +2261,707 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         transform: none;
       }
     }
+
+    /* Dedicated Server and Forum Rules Page (#forum/rules) */
+    #forum-rules-page {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    #forum-rules-page .forum-rules-panel {
+      background: #232933;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      padding: 24px 28px 30px;
+      box-sizing: border-box;
+    }
+    #forum-rules-page .forum-rules-nav-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+    #forum-rules-page .forum-rules-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 5px;
+      background: #2577c1;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      box-sizing: border-box;
+      box-shadow: 0 2px 6px rgba(15, 42, 76, 0.35);
+      transition: background-color 160ms ease, transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+    }
+    #forum-rules-page .forum-rules-nav-btn:hover {
+      background: #2e88d9;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(37, 119, 193, 0.42);
+    }
+    #forum-rules-page .forum-rules-nav-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    #forum-rules-page .forum-rules-nav-btn:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: 2px;
+    }
+    #forum-rules-page .forum-rules-section {
+      padding: 0;
+      margin: 0;
+    }
+    #forum-rules-page .forum-rules-section + .forum-rules-section {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #forum-rules-page .forum-rules-sec-heading {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: clamp(1.15rem, 1.55vw, 1.35rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: #eef2f7 !important;
+      margin: 0;
+      cursor: default;
+    }
+    @media (max-width: 600px) {
+      #forum-rules-page {
+        padding: 16px 12px 36px;
+      }
+      #forum-rules-page .forum-rules-panel {
+        padding: 18px 16px 24px;
+      }
+      #forum-rules-page .forum-rules-nav-btn {
+        height: 32px;
+        padding: 0 13px;
+        font-size: 0.72rem;
+      }
+      #forum-rules-page .forum-rules-section + .forum-rules-section {
+        margin-top: 22px;
+        padding-top: 20px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #forum-rules-page .forum-rules-nav-btn {
+        transition: background-color 160ms ease;
+      }
+      #forum-rules-page .forum-rules-nav-btn:hover,
+      #forum-rules-page .forum-rules-nav-btn:active {
+        transform: none;
+      }
+    }
+
+    /* Grand RolePlay Forum Category Section */
+    #forum-cat-grand-rp {
+      margin-top: 22px;
+      width: 100%;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    #forum-cat-grand-rp .forum-cat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 2px 10px;
+    }
+    #forum-cat-grand-rp .forum-cat-heading {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: #ffffff !important;
+      margin: 0;
+    }
+    #forum-cat-grand-rp .forum-cat-collapse-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 9999px;
+      background: #202733;
+      border: 1px solid rgba(116, 152, 198, 0.28);
+      color: #c8d6e8 !important;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+    #forum-cat-grand-rp .forum-cat-collapse-btn:hover {
+      background: #283344;
+      border-color: rgba(121, 184, 255, 0.55);
+      color: #ffffff !important;
+    }
+    #forum-cat-grand-rp .forum-cat-collapse-btn:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: 2px;
+    }
+    #forum-cat-grand-rp .forum-cat-collapse-btn svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #forum-cat-grand-rp.is-collapsed .forum-cat-collapse-btn svg {
+      transform: rotate(180deg);
+    }
+    #forum-cat-grand-rp .forum-cat-body {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 240ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease;
+    }
+    #forum-cat-grand-rp.is-collapsed .forum-cat-body {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #forum-cat-grand-rp .forum-cat-collapse-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    #forum-cat-grand-rp .forum-cat-list {
+      background: #1e2530;
+      border: 1px solid rgba(110, 144, 188, 0.22);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #forum-cat-grand-rp .forum-node-row {
+      display: grid;
+      grid-template-columns: 40px minmax(190px, 1fr) 68px 76px minmax(215px, 265px);
+      align-items: center;
+      column-gap: 14px;
+      padding: 15px 18px;
+      box-sizing: border-box;
+      background: transparent;
+      transition: background-color 160ms ease;
+      cursor: pointer;
+    }
+    #forum-cat-grand-rp .forum-node-row + .forum-node-row {
+      border-top: 1px solid rgba(110, 144, 188, 0.14);
+    }
+    #forum-cat-grand-rp .forum-node-row:hover {
+      background: #242d3b;
+    }
+    #forum-cat-grand-rp .forum-node-row--link {
+      grid-template-columns: 40px 1fr;
+      text-decoration: none;
+      color: #eef2f7 !important;
+    }
+    #forum-cat-grand-rp .forum-node-row--link:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: -2px;
+    }
+    #forum-cat-grand-rp .forum-node-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      background: rgba(37, 119, 193, 0.15);
+      border: 1px solid rgba(99, 169, 245, 0.22);
+      color: #63a9f5;
+      flex-shrink: 0;
+    }
+    #forum-cat-grand-rp .forum-node-icon svg {
+      width: 19px;
+      height: 19px;
+      color: #63a9f5;
+    }
+    #forum-cat-grand-rp .forum-node-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #forum-cat-grand-rp .forum-node-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    #forum-cat-grand-rp .forum-node-title {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      color: #eef2f7 !important;
+      text-decoration: none;
+      transition: color 150ms ease;
+    }
+    #forum-cat-grand-rp .forum-node-row:hover .forum-node-title {
+      color: #79b8ff !important;
+    }
+    #forum-cat-grand-rp .forum-node-title:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+    #forum-cat-grand-rp .forum-new-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #e93c7e;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    #forum-cat-grand-rp .forum-subforums-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    #forum-cat-grand-rp .forum-subforums-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 0;
+      border: 0;
+      background: transparent;
+      color: #8b9bb0 !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: color 150ms ease;
+    }
+    #forum-cat-grand-rp .forum-subforums-trigger:hover {
+      color: #c7d6ea !important;
+    }
+    #forum-cat-grand-rp .forum-subforums-trigger:focus-visible {
+      outline: 2px solid #79b8ff;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+    #forum-cat-grand-rp .forum-subforums-trigger svg {
+      width: 12px;
+      height: 12px;
+      flex-shrink: 0;
+      transition: transform 160ms ease;
+    }
+    #forum-cat-grand-rp .forum-subforums-trigger[aria-expanded="true"] svg.forum-sub-caret {
+      transform: rotate(180deg);
+    }
+    #forum-cat-grand-rp .forum-subforums-menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      padding: 7px 11px;
+      background: #171d27;
+      border: 1px solid rgba(110, 144, 188, 0.22);
+      border-radius: 6px;
+    }
+    #forum-cat-grand-rp .forum-subforums-menu[hidden] {
+      display: none;
+    }
+    #forum-cat-grand-rp .forum-subforum-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #b7c8de !important;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+    #forum-cat-grand-rp .forum-subforum-link:hover {
+      color: #79b8ff !important;
+      text-decoration: underline;
+    }
+    #forum-cat-grand-rp .forum-node-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    #forum-cat-grand-rp .forum-stat-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: #8b9bb0 !important;
+    }
+    #forum-cat-grand-rp .forum-stat-value {
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #eef2f7 !important;
+      font-variant-numeric: tabular-nums;
+    }
+    #forum-cat-grand-rp .forum-node-latest {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    #forum-cat-grand-rp .forum-latest-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-sizing: border-box;
+    }
+    #forum-cat-grand-rp .forum-latest-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    #forum-cat-grand-rp .forum-latest-title {
+      font-size: 0.83rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #dce5f0 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-decoration: none;
+    }
+    #forum-cat-grand-rp .forum-latest-title:hover {
+      color: #79b8ff !important;
+      text-decoration: underline;
+    }
+    #forum-cat-grand-rp .forum-latest-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      line-height: 1.25;
+      color: #8b9bb0 !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #forum-cat-grand-rp .forum-latest-author {
+      color: #aebfd4 !important;
+      font-weight: 500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 1120px) {
+      #forum-cat-grand-rp .forum-node-row {
+        grid-template-columns: 38px minmax(150px, 1fr) 60px 68px minmax(170px, 215px);
+        column-gap: 10px;
+        padding: 14px 14px;
+      }
+      #forum-cat-grand-rp .forum-node-row--link {
+        grid-template-columns: 38px 1fr;
+      }
+    }
+    @media (max-width: 960px) {
+      #forum-cat-grand-rp .forum-node-row {
+        grid-template-columns: 38px minmax(0, 1fr);
+        grid-template-areas:
+          "icon main"
+          "icon stats"
+          "icon latest";
+        row-gap: 8px;
+        column-gap: 12px;
+        padding: 14px 16px;
+        align-items: start;
+      }
+      #forum-cat-grand-rp .forum-node-row--link {
+        grid-template-columns: 38px minmax(0, 1fr);
+        grid-template-areas: "icon main";
+        align-items: center;
+      }
+      #forum-cat-grand-rp .forum-node-icon {
+        grid-area: icon;
+        margin-top: 1px;
+      }
+      #forum-cat-grand-rp .forum-node-main {
+        grid-area: main;
+      }
+      #forum-cat-grand-rp .forum-node-stat {
+        grid-area: stats;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 5px;
+      }
+      #forum-cat-grand-rp .forum-node-stat--threads {
+        justify-self: start;
+      }
+      #forum-cat-grand-rp .forum-node-stat--messages {
+        justify-self: start;
+        margin-left: 98px;
+      }
+      #forum-cat-grand-rp .forum-stat-value {
+        font-size: 0.82rem;
+      }
+      #forum-cat-grand-rp .forum-node-latest {
+        grid-area: latest;
+        padding-top: 8px;
+        border-top: 1px solid rgba(110, 144, 188, 0.12);
+      }
+      #forum-cat-grand-rp .forum-latest-avatar {
+        width: 30px;
+        height: 30px;
+        font-size: 0.7rem;
+      }
+    }
+    @media (max-width: 600px) {
+      #forum-cat-grand-rp {
+        margin-top: 18px;
+      }
+      #forum-cat-grand-rp .forum-cat-heading {
+        font-size: 1.08rem;
+      }
+      #forum-cat-grand-rp .forum-cat-collapse-btn {
+        width: 32px;
+        height: 32px;
+      }
+      #forum-cat-grand-rp .forum-node-row {
+        padding: 13px 13px;
+        column-gap: 11px;
+      }
+      #forum-cat-grand-rp .forum-node-title {
+        font-size: 0.92rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #forum-cat-grand-rp .forum-cat-body,
+      #forum-cat-grand-rp .forum-cat-collapse-btn,
+      #forum-cat-grand-rp .forum-cat-collapse-btn svg,
+      #forum-cat-grand-rp .forum-subforums-trigger svg {
+        transition: none;
+      }
+    }
+
+    /* Dedicated Forum Category Page (#forum/category/<slug>) */
+    #forum-category-page {
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 24px 44px;
+      box-sizing: border-box;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+    }
+    #forum-category-page .forum-catpage-panel {
+      background: #1e2530;
+      border: 1px solid rgba(110, 144, 188, 0.22);
+      border-radius: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+    }
+    #forum-category-page .forum-catpage-top {
+      padding: 20px 24px 18px;
+      border-bottom: 1px solid rgba(110, 144, 188, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #forum-category-page .forum-catpage-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    #forum-category-page .forum-catpage-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 5px;
+      background: #2577c1;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 160ms ease;
+    }
+    #forum-category-page .forum-catpage-nav-btn:hover {
+      background: #2e88d9;
+    }
+    #forum-category-page .forum-catpage-crumb {
+      font-size: 0.8rem;
+      color: #8b9bb0 !important;
+      margin-left: 4px;
+    }
+    #forum-category-page .forum-catpage-title {
+      font-size: clamp(1.2rem, 1.8vw, 1.48rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-transform: none;
+      color: #ffffff !important;
+      margin: 2px 0 0;
+    }
+    #forum-category-page .forum-catpage-desc {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #a8b7ca !important;
+      margin: 0;
+      max-width: 72ch;
+    }
+    #forum-category-page .forum-catpage-subbar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px 24px;
+      background: #181e28;
+      border-bottom: 1px solid rgba(110, 144, 188, 0.14);
+    }
+    #forum-category-page .forum-catpage-subbar[hidden] {
+      display: none;
+    }
+    #forum-category-page .forum-catpage-sub-tab {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 5px;
+      border: 1px solid rgba(110, 144, 188, 0.24);
+      background: #222a37;
+      color: #cfdbe9 !important;
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    #forum-category-page .forum-catpage-sub-tab:hover,
+    #forum-category-page .forum-catpage-sub-tab.is-active {
+      background: #2577c1;
+      border-color: rgba(121, 184, 255, 0.45);
+      color: #ffffff !important;
+    }
+    #forum-category-page .forum-thread-list {
+      display: flex;
+      flex-direction: column;
+    }
+    #forum-category-page .forum-thread-row {
+      display: grid;
+      grid-template-columns: 38px minmax(0, 1fr) 86px 86px;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      border-top: 1px solid rgba(110, 144, 188, 0.14);
+    }
+    #forum-category-page .forum-thread-row:first-child {
+      border-top: 0;
+    }
+    #forum-category-page .forum-thread-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      color: #ffffff !important;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    #forum-category-page .forum-thread-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    #forum-category-page .forum-thread-title {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #eef2f7 !important;
+      margin: 0;
+    }
+    #forum-category-page .forum-thread-summary {
+      font-size: 0.83rem;
+      line-height: 1.45;
+      color: #9baabf !important;
+      margin: 0;
+    }
+    #forum-category-page .forum-thread-meta {
+      font-size: 0.76rem;
+      color: #8b9bb0 !important;
+    }
+    #forum-category-page .forum-thread-metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    #forum-category-page .forum-thread-metric-label {
+      font-size: 0.72rem;
+      color: #8b9bb0 !important;
+    }
+    #forum-category-page .forum-thread-metric-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #eef2f7 !important;
+    }
+    @media (max-width: 720px) {
+      #forum-category-page {
+        padding: 14px 12px 32px;
+      }
+      #forum-category-page .forum-catpage-top,
+      #forum-category-page .forum-catpage-subbar {
+        padding: 16px;
+      }
+      #forum-category-page .forum-thread-row {
+        grid-template-columns: 36px minmax(0, 1fr);
+        padding: 14px 16px;
+        gap: 10px 12px;
+      }
+      #forum-category-page .forum-thread-metric {
+        grid-column: 2;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 6px;
+      }
+    }
   </style>
   <header id="forum-nav" aria-label="Forum Navigation">
     <div class="forum-nav-brand">
@@ -2300,15 +3001,170 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       </div>
     </div>
     <div id="forum-body-layout" class="forum-body-layout">
-      <section class="forum-main-column" aria-label="Server and Forum Rules">
+      <section class="forum-main-column" aria-label="Forum Categories">
         <div id="forum-rules-node">
-          <a href="#rules" id="forum-rules-link" class="forum-rules-link" data-open="rules">
+          <a href="#forum/rules" id="forum-rules-link" class="forum-rules-link">
             <span class="forum-rules-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             </span>
             <span class="forum-rules-title">Server and Forum Rules</span>
           </a>
         </div>
+
+        <section id="forum-cat-grand-rp" aria-labelledby="forum-cat-grand-rp-heading">
+          <div class="forum-cat-header">
+            <h2 id="forum-cat-grand-rp-heading" class="forum-cat-heading">Grand RolePlay</h2>
+            <button
+              type="button"
+              id="forum-cat-grand-rp-toggle"
+              class="forum-cat-collapse-btn"
+              aria-controls="forum-cat-grand-rp-body"
+              aria-expanded="true"
+              aria-label="Collapse Grand RolePlay category"
+              title="Collapse Grand RolePlay"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+            </button>
+          </div>
+          <div id="forum-cat-grand-rp-body" class="forum-cat-body">
+            <div class="forum-cat-collapse-inner">
+              <div class="forum-cat-list" role="list">
+                <!-- Row 1: Frequently asked questions (FAQ) -->
+                <div class="forum-node-row" role="listitem" data-forum-href="#forum/category/faq" id="forum-row-faq">
+                  <span class="forum-node-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+                  </span>
+                  <div class="forum-node-main">
+                    <div class="forum-node-title-line">
+                      <a href="#forum/category/faq" class="forum-node-title">Frequently asked questions (FAQ)</a>
+                      <span class="forum-new-badge">NEW</span>
+                    </div>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--threads" aria-label="1 thread">
+                    <span class="forum-stat-label">Threads</span>
+                    <span class="forum-stat-value">1</span>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--messages" aria-label="1 message">
+                    <span class="forum-stat-label">Messages</span>
+                    <span class="forum-stat-value">1</span>
+                  </div>
+                  <div class="forum-node-latest">
+                    <span class="forum-latest-avatar" style="background:#2577c1;" aria-hidden="true">AV</span>
+                    <div class="forum-latest-info">
+                      <a href="#forum/category/faq" class="forum-latest-title" title="How to connect, set up voice chat, and start playing">How to connect, set up voice chat, and start playing</a>
+                      <span class="forum-latest-meta">
+                        <span>May 14, 2025</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="forum-latest-author">Alex_Vance</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Donate services -->
+                <div class="forum-node-row" role="listitem" data-forum-href="#forum/category/donate-services" id="forum-row-donate">
+                  <span class="forum-node-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+                  </span>
+                  <div class="forum-node-main">
+                    <div class="forum-node-title-line">
+                      <a href="#forum/category/donate-services" class="forum-node-title">Donate services</a>
+                      <span class="forum-new-badge">NEW</span>
+                    </div>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--threads" aria-label="3 threads">
+                    <span class="forum-stat-label">Threads</span>
+                    <span class="forum-stat-value">3</span>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--messages" aria-label="3 messages">
+                    <span class="forum-stat-label">Messages</span>
+                    <span class="forum-stat-value">3</span>
+                  </div>
+                  <div class="forum-node-latest">
+                    <span class="forum-latest-avatar" style="background:#7c3aed;" aria-hidden="true">MK</span>
+                    <div class="forum-latest-info">
+                      <a href="#forum/category/donate-services" class="forum-latest-title" title="Donation packages, VIP tiers, and delivery FAQ">Donation packages, VIP tiers, and delivery FAQ</a>
+                      <span class="forum-latest-meta">
+                        <span>Jun 02, 2025</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="forum-latest-author">Marcus_K</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3: Technical section -->
+                <div class="forum-node-row" role="listitem" data-forum-href="#forum/category/technical-section" id="forum-row-technical">
+                  <span class="forum-node-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>
+                  </span>
+                  <div class="forum-node-main">
+                    <div class="forum-node-title-line">
+                      <a href="#forum/category/technical-section" class="forum-node-title">Technical section</a>
+                      <span class="forum-new-badge">NEW</span>
+                    </div>
+                    <div class="forum-subforums-wrap">
+                      <button
+                        type="button"
+                        id="forum-tech-subforums-btn"
+                        class="forum-subforums-trigger"
+                        aria-expanded="false"
+                        aria-controls="forum-tech-subforums-menu"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                        <span>Sub-forums</span>
+                        <svg class="forum-sub-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                      </button>
+                      <div id="forum-tech-subforums-menu" class="forum-subforums-menu" hidden>
+                        <a href="#forum/category/technical-section/bug-reports" class="forum-subforum-link">Bug reports</a>
+                        <a href="#forum/category/technical-section/launcher-help" class="forum-subforum-link">Launcher &amp; connection help</a>
+                        <a href="#forum/category/technical-section/account-recovery" class="forum-subforum-link">Account recovery</a>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--threads" aria-label="3 threads">
+                    <span class="forum-stat-label">Threads</span>
+                    <span class="forum-stat-value">3</span>
+                  </div>
+                  <div class="forum-node-stat forum-node-stat--messages" aria-label="11 messages">
+                    <span class="forum-stat-label">Messages</span>
+                    <span class="forum-stat-value">11</span>
+                  </div>
+                  <div class="forum-node-latest">
+                    <span class="forum-latest-avatar" style="background:#d97706;" aria-hidden="true">DT</span>
+                    <div class="forum-latest-info">
+                      <a href="#forum/category/technical-section" class="forum-latest-title" title="Fixing Easy Anti-Cheat &amp; RAGE MP startup errors">Fixing Easy Anti-Cheat &amp; RAGE MP startup errors</a>
+                      <span class="forum-latest-meta">
+                        <span>Today at 14:22</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="forum-latest-author">Devon_Tech</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 4: Connect to the official channel in Discord -->
+                <a
+                  href="https://discord.gg/Vj7VA85BUH"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="forum-node-row forum-node-row--link"
+                  id="forum-row-discord"
+                  role="listitem"
+                >
+                  <span class="forum-node-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  </span>
+                  <div class="forum-node-main">
+                    <div class="forum-node-title-line">
+                      <span class="forum-node-title">Connect to the official channel in Discord</span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
       <div id="forum-login-widget-wrap" aria-hidden="false">
         <div class="forum-login-collapse-inner">
@@ -2347,15 +3203,55 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       </div>
     </div>
   </main>
+  <main id="forum-rules-page" aria-label="Server and Forum Rules" hidden>
+    <div class="forum-rules-panel">
+      <section class="forum-rules-section" aria-labelledby="rules-sec-news">
+        <nav class="forum-rules-nav-bar" aria-label="Rules page navigation">
+          <a href="#home" id="rules-nav-home" class="forum-rules-nav-btn">HOME</a>
+          <a href="#forum" id="rules-nav-forum" class="forum-rules-nav-btn">FORUM</a>
+        </nav>
+        <h2 id="rules-sec-news" class="forum-rules-sec-heading">News and Information</h2>
+      </section>
+      <section class="forum-rules-section" aria-labelledby="rules-sec-forum">
+        <h2 id="rules-sec-forum" class="forum-rules-sec-heading">Forum Rules</h2>
+      </section>
+      <section class="forum-rules-section" aria-labelledby="rules-sec-server">
+        <h2 id="rules-sec-server" class="forum-rules-sec-heading">Server Rules</h2>
+      </section>
+    </div>
+  </main>
+  <main id="forum-category-page" aria-label="Forum Category" hidden>
+    <div class="forum-catpage-panel">
+      <div class="forum-catpage-top">
+        <nav class="forum-catpage-nav" aria-label="Category page navigation">
+          <a href="#home" class="forum-catpage-nav-btn">HOME</a>
+          <a href="#forum" class="forum-catpage-nav-btn">FORUM</a>
+          <span id="forum-catpage-crumb" class="forum-catpage-crumb">Grand RolePlay</span>
+        </nav>
+        <h2 id="forum-catpage-title" class="forum-catpage-title"></h2>
+        <p id="forum-catpage-desc" class="forum-catpage-desc"></p>
+      </div>
+      <div id="forum-catpage-subbar" class="forum-catpage-subbar" hidden></div>
+      <div id="forum-catpage-threads" class="forum-thread-list" role="list"></div>
+    </div>
+  </main>
 </div>
 <script type="module">
-  import { isForumRoute, shouldShowForumWelcomeBanner, getForumViewType } from '/forum-banner-visibility.js';
+  import { isForumRoute, isForumRulesRoute, shouldShowForumWelcomeBanner, getForumViewType } from '/forum-banner-visibility.js';
   import {
     readLoginHiddenPreference,
     writeLoginHiddenPreference,
     getNextLoginHiddenState,
     getToggleAccessibilityState
   } from '/forum-login-toggle.js';
+  import {
+    readCategoryCollapsedPreference,
+    writeCategoryCollapsedPreference,
+    getNextCategoryCollapsedState,
+    getCategoryToggleA11y,
+    extractForumCategorySlug,
+    getGrandRpCategoryBySlug
+  } from '/forum-grand-rp.js';
 
   function openExistingAuthModal(mode = 'register') {
     if (typeof window.__openTheftAuthModal === 'function') {
@@ -2398,6 +3294,102 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     openExistingAuthModal('register');
   }
 
+  function renderForumCategoryPage(category, activeSubSlug) {
+    const titleEl = document.getElementById('forum-catpage-title');
+    const descEl = document.getElementById('forum-catpage-desc');
+    const crumbEl = document.getElementById('forum-catpage-crumb');
+    const subbarEl = document.getElementById('forum-catpage-subbar');
+    const threadsEl = document.getElementById('forum-catpage-threads');
+    if (!titleEl || !descEl || !threadsEl) return;
+
+    titleEl.textContent = category.title;
+    descEl.textContent = category.description || '';
+    if (crumbEl) {
+      const activeSub = activeSubSlug && Array.isArray(category.subForums)
+        ? category.subForums.find((s) => s.id === activeSubSlug)
+        : null;
+      crumbEl.textContent = activeSub
+        ? `Grand RolePlay › ${category.title} › ${activeSub.title}`
+        : `Grand RolePlay › ${category.title}`;
+    }
+
+    if (subbarEl) {
+      if (Array.isArray(category.subForums) && category.subForums.length > 0) {
+        subbarEl.hidden = false;
+        subbarEl.textContent = '';
+        const allLink = document.createElement('a');
+        allLink.href = category.href;
+        allLink.className = `forum-catpage-sub-tab${!activeSubSlug ? ' is-active' : ''}`;
+        allLink.textContent = 'All topics';
+        subbarEl.appendChild(allLink);
+
+        category.subForums.forEach((sub) => {
+          const link = document.createElement('a');
+          link.href = sub.href;
+          link.className = `forum-catpage-sub-tab${activeSubSlug === sub.id ? ' is-active' : ''}`;
+          link.textContent = sub.title;
+          subbarEl.appendChild(link);
+        });
+      } else {
+        subbarEl.hidden = true;
+        subbarEl.textContent = '';
+      }
+    }
+
+    threadsEl.textContent = '';
+    (category.threads || []).forEach((thread) => {
+      const row = document.createElement('article');
+      row.className = 'forum-thread-row';
+      row.setAttribute('role', 'listitem');
+
+      const avatar = document.createElement('span');
+      avatar.className = 'forum-thread-avatar';
+      avatar.style.background = thread.avatarBg || '#2577c1';
+      avatar.setAttribute('aria-hidden', 'true');
+      avatar.textContent = thread.authorInitials || 'RP';
+
+      const main = document.createElement('div');
+      main.className = 'forum-thread-main';
+
+      const tTitle = document.createElement('h3');
+      tTitle.className = 'forum-thread-title';
+      tTitle.textContent = thread.title;
+
+      const tSummary = document.createElement('p');
+      tSummary.className = 'forum-thread-summary';
+      tSummary.textContent = thread.summary;
+
+      const tMeta = document.createElement('span');
+      tMeta.className = 'forum-thread-meta';
+      tMeta.textContent = `${thread.author} · ${thread.date}`;
+
+      main.append(tTitle, tSummary, tMeta);
+
+      const repliesBox = document.createElement('div');
+      repliesBox.className = 'forum-thread-metric';
+      const rLabel = document.createElement('span');
+      rLabel.className = 'forum-thread-metric-label';
+      rLabel.textContent = 'Replies';
+      const rVal = document.createElement('span');
+      rVal.className = 'forum-thread-metric-val';
+      rVal.textContent = String(thread.replies);
+      repliesBox.append(rLabel, rVal);
+
+      const viewsBox = document.createElement('div');
+      viewsBox.className = 'forum-thread-metric';
+      const vLabel = document.createElement('span');
+      vLabel.className = 'forum-thread-metric-label';
+      vLabel.textContent = 'Views';
+      const vVal = document.createElement('span');
+      vVal.className = 'forum-thread-metric-val';
+      vVal.textContent = String(thread.views);
+      viewsBox.append(vLabel, vVal);
+
+      row.append(avatar, main, repliesBox, viewsBox);
+      threadsEl.appendChild(row);
+    });
+  }
+
   function handleRoute() {
     if (window.__sectionIsolation && window.__sectionIsolation.shouldBlockNavigation()) {
       return;
@@ -2408,6 +3400,10 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       search: window.location.search
     };
     const isForum = isForumRoute(loc);
+    const isRulesPage = isForumRulesRoute(loc);
+    const catMatch = extractForumCategorySlug(loc);
+    const activeCategory = catMatch ? getGrandRpCategoryBySlug(catMatch.slug) : null;
+    const isCategoryPage = Boolean(activeCategory);
     const showWelcomeBanner = shouldShowForumWelcomeBanner(loc);
     const forumViewType = getForumViewType(loc);
     const homeNavEl = document.getElementById('home-navbar');
@@ -2415,6 +3411,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     const homeEl = document.getElementById('homepage-content');
     const forumEl = document.getElementById('forum-placeholder');
     const welcomeBannerEl = document.getElementById('forum-welcome-banner');
+    const forumContentEl = document.getElementById('forum-content');
+    const forumRulesPageEl = document.getElementById('forum-rules-page');
+    const forumCategoryPageEl = document.getElementById('forum-category-page');
 
     if (isForum) {
       if (homeNavEl) homeNavEl.style.display = 'none';
@@ -2427,6 +3426,21 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       if (welcomeBannerEl) {
         welcomeBannerEl.hidden = !showWelcomeBanner;
       }
+      if (forumContentEl) {
+        forumContentEl.hidden = isRulesPage || isCategoryPage;
+      }
+      if (forumRulesPageEl) {
+        forumRulesPageEl.hidden = !isRulesPage;
+      }
+      if (forumCategoryPageEl) {
+        forumCategoryPageEl.hidden = !isCategoryPage;
+        if (isCategoryPage) {
+          renderForumCategoryPage(activeCategory, catMatch.subSlug);
+        }
+      }
+      if (isRulesPage || isCategoryPage) {
+        window.scrollTo(0, 0);
+      }
     } else {
       if (homeNavEl) homeNavEl.style.display = '';
       if (homeHeroEl) homeHeroEl.style.display = '';
@@ -2437,6 +3451,15 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       }
       if (welcomeBannerEl) {
         welcomeBannerEl.hidden = true;
+      }
+      if (forumContentEl) {
+        forumContentEl.hidden = false;
+      }
+      if (forumRulesPageEl) {
+        forumRulesPageEl.hidden = true;
+      }
+      if (forumCategoryPageEl) {
+        forumCategoryPageEl.hidden = true;
       }
     }
   }
@@ -2559,12 +3582,79 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     }
   }
 
+  function initGrandRolePlayCategory() {
+    const catSection = document.getElementById('forum-cat-grand-rp');
+    const toggleBtn = document.getElementById('forum-cat-grand-rp-toggle');
+    const catBody = document.getElementById('forum-cat-grand-rp-body');
+    const subBtn = document.getElementById('forum-tech-subforums-btn');
+    const subMenu = document.getElementById('forum-tech-subforums-menu');
+
+    let isCollapsed = readCategoryCollapsedPreference(window.localStorage);
+
+    function applyCategoryCollapsed(collapsed, persist) {
+      isCollapsed = Boolean(collapsed);
+      if (catSection) {
+        catSection.classList.toggle('is-collapsed', isCollapsed);
+      }
+      if (catBody) {
+        catBody.setAttribute('aria-hidden', isCollapsed ? 'true' : 'false');
+        catBody.inert = isCollapsed;
+      }
+      if (toggleBtn) {
+        const a11y = getCategoryToggleA11y(isCollapsed);
+        toggleBtn.setAttribute('aria-expanded', a11y.ariaExpanded);
+        toggleBtn.setAttribute('aria-label', a11y.ariaLabel);
+        toggleBtn.setAttribute('title', a11y.title);
+      }
+      if (persist) {
+        writeCategoryCollapsedPreference(window.localStorage, isCollapsed);
+      }
+    }
+
+    if (catBody) {
+      catBody.style.transition = 'none';
+      applyCategoryCollapsed(isCollapsed, false);
+      void catBody.offsetHeight;
+      catBody.style.transition = '';
+    } else {
+      applyCategoryCollapsed(isCollapsed, false);
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        applyCategoryCollapsed(getNextCategoryCollapsedState(isCollapsed), true);
+      });
+    }
+
+    if (subBtn && subMenu) {
+      subBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const nextOpen = subMenu.hidden;
+        subMenu.hidden = !nextOpen;
+        subBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    }
+
+    if (catSection) {
+      catSection.querySelectorAll('.forum-node-row[data-forum-href]').forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.closest('a, button')) return;
+          const targetHref = row.getAttribute('data-forum-href');
+          if (targetHref) {
+            window.location.hash = targetHref;
+          }
+        });
+      });
+    }
+  }
+
   function initForumRouter() {
     const signupBtn = document.getElementById('forum-welcome-signup-btn');
     if (signupBtn) {
       signupBtn.addEventListener('click', openExistingRegistration);
     }
     initForumLoginWidget();
+    initGrandRolePlayCategory();
 
     // Wrap homepage contents once
     if (!document.getElementById('homepage-content')) {

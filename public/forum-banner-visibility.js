@@ -127,6 +127,10 @@ export function getForumViewType(locationLike = {}) {
   }
 
   const firstSegment = subpath.split('/')[0];
+  if (firstSegment === 'rules' || firstSegment === 'server-and-forum-rules') {
+    return 'forum-rules';
+  }
+
   if (EXCLUDED_FORUM_SUBROUTES.has(firstSegment)) {
     return firstSegment;
   }
@@ -140,6 +144,10 @@ export function getForumViewType(locationLike = {}) {
   }
 
   return 'other-forum';
+}
+
+export function isForumRulesRoute(locationLike = {}) {
+  return getForumViewType(locationLike) === 'forum-rules';
 }
 
 export function shouldShowForumWelcomeBanner(locationLike = {}) {
