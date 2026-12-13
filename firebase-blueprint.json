@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "User Profile",
-      "description": "Player profile and character info for Bloodline RP",
+      "description": "Player profile and character info for Theft RP",
       "type": "object",
       "properties": {
         "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
@@ -10,6 +10,7 @@
         "displayName": { "type": "string", "maxLength": 64 },
         "characterName": { "type": "string", "maxLength": 64 },
         "role": { "type": "string", "enum": ["civilian", "police", "ems", "mechanic", "gangster", "business_owner"] },
+        "staffRole": { "type": "string", "enum": ["owner", "admin", "helper", "police_leader", "player"], "description": "Server-assigned staff permission level; never client-writable" },
         "phone": { "type": "string", "maxLength": 32 },
         "bio": { "type": "string", "maxLength": 512 },
         "createdAt": { "type": "timestamp" },
@@ -28,9 +29,19 @@
         "selectedAt": { "type": "timestamp" }
       },
       "required": ["userId", "serverName", "status", "selectedAt"]
+    },
+    "ConnectionCheck": {
+      "title": "Connection Check",
+      "description": "Read-only health check sentinel for Firestore connectivity verification",
+      "type": "object",
+      "properties": {}
     }
   },
   "firestore": {
+    "/test/connection": {
+      "schema": { "$ref": "#/entities/ConnectionCheck" },
+      "description": "Read-only connectivity check document"
+    },
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
       "description": "User profile document"

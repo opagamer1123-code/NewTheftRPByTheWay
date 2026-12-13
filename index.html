@@ -458,16 +458,16 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
           
           <!-- E-MAIL -->
           <div style="display:grid; gap:4px;">
-            <label style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">E-MAIL</label>
-            <input type="email" id="reg-email" placeholder="example@email.com" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none; transition:border 0.2s;">
+            <label for="gta-reg-email" style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">E-MAIL</label>
+            <input type="email" id="gta-reg-email" autocomplete="email" placeholder="example@email.com" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none; transition:border 0.2s;">
             <span id="email-err" class="modal-err" style="font-size:0.7rem; display:none;">Please enter a valid email address.</span>
           </div>
 
           <!-- PASSWORD -->
           <div style="display:grid; gap:4px; position:relative;">
-            <label style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">PASSWORD</label>
+            <label for="reg-pass" style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">PASSWORD</label>
             <div style="position:relative; display:flex; align-items:center;">
-              <input type="password" id="reg-pass" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 56px 10px 12px; font-size:0.95rem; color:#ffffff; width:100%; outline:none;">
+              <input type="password" id="reg-pass" autocomplete="new-password" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 56px 10px 12px; font-size:0.95rem; color:#ffffff; width:100%; outline:none;">
               <button type="button" id="toggle-pass" style="position:absolute; right:10px; background:none; border:none; cursor:pointer; color:#c9d1d9; font-size:0.85rem; font-weight:600;">Show</button>
             </div>
             <span id="pass-err" class="modal-err" style="font-size:0.7rem; display:none;">Password must be at least 6 characters.</span>
@@ -475,8 +475,8 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
 
           <!-- REPEAT PASSWORD -->
           <div style="display:grid; gap:4px;">
-            <label style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">REPEAT PASSWORD</label>
-            <input type="password" id="reg-repass" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none;">
+            <label for="reg-repass" style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">REPEAT PASSWORD</label>
+            <input type="password" id="reg-repass" autocomplete="new-password" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none;">
             <span id="repass-err" class="modal-err" style="font-size:0.7rem; display:none;">Passwords do not match.</span>
           </div>
 
@@ -491,9 +491,11 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
         </div>
         <div id="policy-note" style="display:none; background:#21262d; border:1px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.78rem; color:#d0d7de !important; line-height:1.45;">Your account email and server preference are used solely for Theft RP server access and account verification.</div>
 
+        <div id="gta-reg-auth-err" class="modal-err" role="alert" aria-live="polite" style="font-size:0.82rem; text-align:center; display:none;"></div>
+
         <!-- Proceed Button -->
         <div style="text-align:center; margin-top:4px;">
-          <button id="reg-proceed-btn" disabled style="background:linear-gradient(135deg, #D4AF37, #b89223); border:none; border-radius:12px; padding:14px 32px; font-family:var(--head); font-weight:800; font-style:italic; color:#101014; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; box-shadow:0 6px 20px rgba(212,175,55,0.3); display:inline-flex; align-items:center; justify-content:center; gap:12px; transition:all 0.2s ease; opacity:0.5; width:100%;">
+          <button type="button" id="reg-proceed-btn" disabled style="background:linear-gradient(135deg, #D4AF37, #b89223); border:none; border-radius:12px; padding:14px 32px; font-family:var(--head); font-weight:800; font-style:italic; color:#101014; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; box-shadow:0 6px 20px rgba(212,175,55,0.3); display:inline-flex; align-items:center; justify-content:center; gap:12px; transition:all 0.2s ease; opacity:0.5; width:100%;">
             PROCEED <i aria-hidden="true" style="font-style:normal; font-size:1.2rem;">→</i>
           </button>
         </div>
@@ -529,16 +531,16 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
           
           <!-- E-MAIL -->
           <div style="display:grid; gap:4px;">
-            <label style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">E-MAIL</label>
-            <input type="email" id="login-email" placeholder="example@email.com" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none; transition:border 0.2s;">
+            <label for="gta-login-email" style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">E-MAIL</label>
+            <input type="email" id="gta-login-email" autocomplete="email" placeholder="example@email.com" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 12px; font-size:0.95rem; color:#ffffff; outline:none; transition:border 0.2s;">
             <span id="login-email-err" class="modal-err" style="font-size:0.7rem; display:none;">Please enter a valid email address.</span>
           </div>
 
           <!-- PASSWORD -->
           <div style="display:grid; gap:4px; position:relative;">
-            <label style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">PASSWORD</label>
+            <label for="login-pass" style="font-family:var(--head); font-size:0.75rem; font-weight:800; color:#e6edf3; text-transform:uppercase; letter-spacing:0.05em;">PASSWORD</label>
             <div style="position:relative; display:flex; align-items:center;">
-              <input type="password" id="login-pass" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 56px 10px 12px; font-size:0.95rem; color:#ffffff; width:100%; outline:none;">
+              <input type="password" id="login-pass" autocomplete="current-password" placeholder="••••••••" style="background:#21262d; border:1.5px solid #484f58; border-radius:8px; padding:10px 56px 10px 12px; font-size:0.95rem; color:#ffffff; width:100%; outline:none;">
               <button type="button" id="toggle-login-pass" style="position:absolute; right:10px; background:none; border:none; cursor:pointer; color:#c9d1d9; font-size:0.85rem; font-weight:600;">Show</button>
             </div>
             <span id="login-pass-err" class="modal-err" style="font-size:0.7rem; display:none;">Please enter your password.</span>
@@ -552,9 +554,11 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
           <a href="#" id="switch-to-register" class="modal-accent-link" style="font-weight:700; text-decoration:underline;">Create Account</a>
         </div>
 
+        <div id="gta-login-auth-err" class="modal-err" role="alert" aria-live="polite" style="font-size:0.82rem; text-align:center; display:none;"></div>
+
         <!-- Login Button -->
         <div style="text-align:center; margin-top:4px;">
-          <button id="login-submit-btn" disabled style="background:linear-gradient(135deg, #D4AF37, #b89223); border:none; border-radius:12px; padding:14px 32px; font-family:var(--head); font-weight:800; font-style:italic; color:#101014; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; box-shadow:0 6px 20px rgba(212,175,55,0.3); display:inline-flex; align-items:center; justify-content:center; gap:12px; transition:all 0.2s ease; opacity:0.5; width:100%;">
+          <button type="button" id="login-submit-btn" disabled style="background:linear-gradient(135deg, #D4AF37, #b89223); border:none; border-radius:12px; padding:14px 32px; font-family:var(--head); font-weight:800; font-style:italic; color:#101014; font-size:1.05rem; text-transform:uppercase; letter-spacing:0.08em; cursor:pointer; box-shadow:0 6px 20px rgba(212,175,55,0.3); display:inline-flex; align-items:center; justify-content:center; gap:12px; transition:all 0.2s ease; opacity:0.5; width:100%;">
             SIGN IN <i aria-hidden="true" style="font-style:normal; font-size:1.2rem;">→</i>
           </button>
         </div>
@@ -633,6 +637,7 @@ body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, deta
 
 <script type="module">
 import { bindDomSectionIsolation, getPreviousModalStep } from '/section-isolation.js';
+import { formatFirebaseAuthError } from '/auth-account-helpers.js';
 
 const getEl = (id) => document.getElementById(id);
 const startBtn = getEl('start-playing-btn');
@@ -800,13 +805,25 @@ if (toggleLoginPass && loginPass) {
 }
 
 // Registration validation
-const regEmail = getEl('reg-email');
+const regEmail = getEl('gta-reg-email');
 const regRepass = getEl('reg-repass');
 const regAgree = getEl('reg-agree');
 const regProceedBtn = getEl('reg-proceed-btn');
 const emailErr = getEl('email-err');
 const passErr = getEl('pass-err');
 const repassErr = getEl('repass-err');
+const gtaRegAuthErr = getEl('gta-reg-auth-err');
+
+function showGtaError(el, message) {
+  if (!el) return;
+  if (message) {
+    el.textContent = message;
+    el.style.display = 'block';
+  } else {
+    el.textContent = '';
+    el.style.display = 'none';
+  }
+}
 
 function validateReg() {
   if (!regEmail || !regPass || !regRepass || !regAgree || !regProceedBtn) return;
@@ -852,28 +869,64 @@ function validateReg() {
 
 [regEmail, regPass, regRepass, regAgree].forEach((el) => {
   if (el) {
-    el.addEventListener('input', validateReg);
-    el.addEventListener('change', validateReg);
+    el.addEventListener('input', () => {
+      showGtaError(gtaRegAuthErr, '');
+      validateReg();
+    });
+    el.addEventListener('change', () => {
+      showGtaError(gtaRegAuthErr, '');
+      validateReg();
+    });
   }
 });
 
 if (regProceedBtn) {
-  regProceedBtn.addEventListener('click', () => {
-    if (!regProceedBtn.disabled) {
+  regProceedBtn.addEventListener('click', async () => {
+    if (regProceedBtn.disabled) return;
+    showGtaError(gtaRegAuthErr, '');
+
+    if (typeof window.__registerTheftUser !== 'function') {
+      showGtaError(gtaRegAuthErr, 'Authentication service is still initializing. Please try again in a moment.');
+      return;
+    }
+
+    const emailVal = regEmail.value.trim();
+    const passVal = regPass.value;
+    const serverName = selectedServer || 'IND #1';
+    const originalMarkup = regProceedBtn.innerHTML;
+    regProceedBtn.disabled = true;
+    regProceedBtn.style.opacity = '0.7';
+    regProceedBtn.textContent = 'CREATING ACCOUNT...';
+
+    try {
+      const result = await window.__registerTheftUser({
+        email: emailVal,
+        password: passVal,
+        serverName
+      });
       const launchMsg = getEl('launch-msg');
       if (launchMsg) {
-        launchMsg.textContent = `Successfully registered game account for ${regEmail.value} on server ${selectedServer || 'IND #1'}!`;
+        const verifyNote = result && result.emailVerificationSent
+          ? ' Please check your inbox to verify your email.'
+          : '';
+        launchMsg.textContent = `Account created for ${emailVal} on server ${serverName}.${verifyNote}`;
       }
       showModalStep('step-launch');
+    } catch (err) {
+      showGtaError(gtaRegAuthErr, formatFirebaseAuthError(err));
+    } finally {
+      regProceedBtn.innerHTML = originalMarkup;
+      validateReg();
     }
   });
 }
 
 // Login validation
-const loginEmail = getEl('login-email');
+const loginEmail = getEl('gta-login-email');
 const loginSubmitBtn = getEl('login-submit-btn');
 const loginEmailErr = getEl('login-email-err');
 const loginPassErr = getEl('login-pass-err');
+const gtaLoginAuthErr = getEl('gta-login-auth-err');
 
 function validateLogin() {
   if (!loginEmail || !loginPass || !loginSubmitBtn) return;
@@ -903,18 +956,43 @@ function validateLogin() {
 
 [loginEmail, loginPass].forEach((el) => {
   if (el) {
-    el.addEventListener('input', validateLogin);
+    el.addEventListener('input', () => {
+      showGtaError(gtaLoginAuthErr, '');
+      validateLogin();
+    });
   }
 });
 
 if (loginSubmitBtn) {
-  loginSubmitBtn.addEventListener('click', () => {
-    if (!loginSubmitBtn.disabled) {
+  loginSubmitBtn.addEventListener('click', async () => {
+    if (loginSubmitBtn.disabled) return;
+    showGtaError(gtaLoginAuthErr, '');
+
+    if (typeof window.__signInTheftUser !== 'function') {
+      showGtaError(gtaLoginAuthErr, 'Authentication service is still initializing. Please try again in a moment.');
+      return;
+    }
+
+    const emailVal = loginEmail.value.trim();
+    const passVal = loginPass.value;
+    const serverName = selectedServer || 'IND #1';
+    const originalMarkup = loginSubmitBtn.innerHTML;
+    loginSubmitBtn.disabled = true;
+    loginSubmitBtn.style.opacity = '0.7';
+    loginSubmitBtn.textContent = 'SIGNING IN...';
+
+    try {
+      await window.__signInTheftUser(emailVal, passVal, true, serverName);
       const launchMsg = getEl('launch-msg');
       if (launchMsg) {
-        launchMsg.textContent = `Successfully signed in as ${loginEmail.value} for server ${selectedServer || 'IND #1'}!`;
+        launchMsg.textContent = `Signed in as ${emailVal} for server ${serverName}.`;
       }
       showModalStep('step-launch');
+    } catch (err) {
+      showGtaError(gtaLoginAuthErr, formatFirebaseAuthError(err));
+    } finally {
+      loginSubmitBtn.innerHTML = originalMarkup;
+      validateLogin();
     }
   });
 }
@@ -990,18 +1068,6 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       <label>Email <input type="email" id="reg-email" required placeholder="player@example.com"></label>
       <label>Password <input type="password" id="reg-password" required placeholder="At least 6 characters"></label>
       <label>Character Name <input type="text" id="reg-charname" required placeholder="e.g., Tony Vercetti"></label>
-      <label>Role
-        <select id="reg-role">
-          <option value="civilian">Civilian</option>
-          <option value="police">Police (LSPD)</option>
-          <option value="ems">EMS / Medic</option>
-          <option value="mechanic">Mechanic</option>
-          <option value="gangster">Gangster / Outlaw</option>
-          <option value="business_owner">Business Owner</option>
-        </select>
-      </label>
-      <label>Phone Number <input type="text" id="reg-phone" placeholder="555-0192"></label>
-      <label>Bio / Backstory <textarea id="reg-bio" rows="2" placeholder="Brief character background"></textarea></label>
       <button type="submit" class="btn" style="width:100%; margin-top:6px;">Create Account</button>
     </form>
 
@@ -1034,17 +1100,17 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     </div>
 
     <!-- Server Status Indicator -->
-    <div style="font-size:0.85rem; color:#35d46a; display:flex; align-items:center; gap:6px;">
-      <span style="width:8px; height:8px; background:#35d46a; border-radius:50%; display:inline-block;"></span>
-      <span id="db-status-text">Cloud Firestore Connected & Secured</span>
+    <div id="db-status-row" style="font-size:0.85rem; color:#d4af37; display:flex; align-items:center; gap:6px;">
+      <span id="db-status-dot" style="width:8px; height:8px; background:#d4af37; border-radius:50%; display:inline-block;"></span>
+      <span id="db-status-text">Checking database connection...</span>
     </div>
 
     <!-- Player Profile Edit Form -->
     <form id="profile-form" style="display:grid; gap:12px; background:none; border:0; padding:0;">
       <h3 style="font-family:var(--head); color:#D4AF37; font-size:1.1rem; margin:0;">Character Profile</h3>
       <div class="row">
-        <label>Character Name <input type="text" id="dash-charname" required></label>
-        <label>Role
+        <label>Character Name <input type="text" id="dash-charname" maxlength="64" required></label>
+        <label>Role (Character Job)
           <select id="dash-role">
             <option value="civilian">Civilian</option>
             <option value="police">Police (LSPD)</option>
@@ -1056,10 +1122,11 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         </label>
       </div>
       <div class="row">
-        <label>Phone Number <input type="text" id="dash-phone"></label>
-        <label>Email (Read-only) <input type="email" id="dash-email" disabled style="opacity:0.7;"></label>
+        <label>Phone Number <input type="text" id="dash-phone" maxlength="32"></label>
+        <label>Staff Role (Read-only) <input type="text" id="dash-staff-role" value="Player" disabled style="opacity:0.75;"></label>
       </div>
-      <label>Bio / Backstory <textarea id="dash-bio" rows="2"></textarea></label>
+      <label>Email (Read-only) <input type="email" id="dash-email" disabled style="opacity:0.7;"></label>
+      <label>Bio / Backstory <textarea id="dash-bio" rows="2" maxlength="512"></textarea></label>
       <button type="submit" class="btn" style="justify-self:start;">Save Profile</button>
     </form>
 
@@ -1105,6 +1172,23 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     getDocFromServer
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+  import {
+    formatStaffRoleLabel,
+    buildCreateProfilePayload,
+    buildUpdateProfilePayload,
+    buildServerSelectionWrite,
+    formatFirebaseAuthError
+  } from '/auth-account-helpers.js';
+
+  const OperationType = {
+    CREATE: 'create',
+    UPDATE: 'update',
+    DELETE: 'delete',
+    LIST: 'list',
+    GET: 'get',
+    WRITE: 'write'
+  };
+
   async function initFirebase() {
     try {
       const res = await fetch('/firebase-applet-config.json');
@@ -1113,12 +1197,49 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       const auth = getAuth(app);
       const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 
-      // Test connection
+      function handleFirestoreError(error, operationType, path) {
+        const errInfo = {
+          error: error instanceof Error ? error.message : String(error),
+          authInfo: {
+            userId: auth.currentUser?.uid || null,
+            email: auth.currentUser?.email || null,
+            emailVerified: auth.currentUser?.emailVerified ?? null,
+            isAnonymous: auth.currentUser?.isAnonymous ?? null,
+            tenantId: auth.currentUser?.tenantId || null,
+            providerInfo: auth.currentUser?.providerData?.map((p) => ({
+              providerId: p.providerId,
+              email: p.email
+            })) || []
+          },
+          operationType,
+          path
+        };
+        console.error('Firestore Error:', JSON.stringify(errInfo));
+        return error instanceof Error ? error : new Error(errInfo.error);
+      }
+
+      function setDbStatus(connected, label) {
+        const textEl = $('db-status-text');
+        const dotEl = $('db-status-dot');
+        const rowEl = $('db-status-row');
+        const color = connected ? '#35d46a' : '#ff6b6b';
+        if (textEl) textEl.textContent = label;
+        if (dotEl) dotEl.style.background = color;
+        if (rowEl) rowEl.style.color = color;
+      }
+
+      // Startup database connectivity check (allowed read-only on /test/connection)
       try {
         await getDocFromServer(doc(db, 'test', 'connection'));
-        $('db-status-text').textContent = 'Cloud Firestore Connected & Secured';
+        setDbStatus(true, 'Cloud Firestore Connected & Secured');
       } catch (err) {
-        console.warn('Firestore connection check notice:', err);
+        if (err instanceof Error && err.message.includes('the client is offline')) {
+          setDbStatus(false, 'Cloud Firestore Offline — check your Firebase configuration');
+          console.error('Please check your Firebase configuration.', err);
+        } else {
+          setDbStatus(false, 'Cloud Firestore Connection Issue');
+          console.warn('Firestore connection check notice:', err);
+        }
       }
 
       // DOM Elements
@@ -1144,6 +1265,28 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
 
       let currentUser = null;
 
+      async function saveServerSelectionForUser(uid, serverName) {
+        const path = `users/${uid}/serverSelection/current`;
+        const selDocRef = doc(db, 'users', uid, 'serverSelection', 'current');
+        try {
+          const existingSnap = await getDoc(selDocRef);
+          const writePlan = buildServerSelectionWrite({
+            exists: existingSnap.exists(),
+            userId: uid,
+            serverName,
+            timestamp: serverTimestamp()
+          });
+          if (writePlan.mode === 'create') {
+            await setDoc(selDocRef, writePlan.payload);
+          } else {
+            await updateDoc(selDocRef, writePlan.payload);
+          }
+          return writePlan.payload.serverName;
+        } catch (err) {
+          throw handleFirestoreError(err, OperationType.WRITE, path);
+        }
+      }
+
       function switchAuthTab(mode) {
         if (!tabLogin || !tabRegister || !loginForm || !registerForm || !forgotForm) return;
         if (mode === 'register') {
@@ -1165,7 +1308,10 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           registerForm.style.display = 'none';
           forgotForm.style.display = 'none';
         }
-        if (authError) authError.textContent = '';
+        if (authError) {
+          authError.style.color = '#ff6b6b';
+          authError.textContent = '';
+        }
       }
 
       window.__openTheftAuthModal = (mode = 'login') => {
@@ -1179,13 +1325,83 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         }
       };
 
-      window.__signInTheftUser = async (email, password, stayLoggedIn = true) => {
+      let registrationInProgress = false;
+
+      function populateDashboardFromProfile(user, data) {
+        if ($('dash-charname')) $('dash-charname').value = data.characterName || '';
+        if ($('dash-role')) $('dash-role').value = data.role || 'civilian';
+        if ($('dash-phone')) $('dash-phone').value = data.phone || '';
+        if ($('dash-email')) $('dash-email').value = user.email || '';
+        if ($('dash-bio')) $('dash-bio').value = data.bio || '';
+        if ($('dash-staff-role')) {
+          $('dash-staff-role').value = formatStaffRoleLabel(data.staffRole);
+        }
+      }
+
+      window.__registerTheftUser = async ({
+        email,
+        password,
+        characterName = '',
+        role = 'civilian',
+        phone = '',
+        bio = '',
+        serverName = null
+      }) => {
+        const cleanEmail = String(email || '').trim();
+        registrationInProgress = true;
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
+
+          let emailVerificationSent = false;
+          try {
+            await sendEmailVerification(cred.user);
+            emailVerificationSent = true;
+          } catch (verifyErr) {
+            console.warn('Email verification notice:', verifyErr);
+          }
+
+          const profilePath = `users/${cred.user.uid}`;
+          const userDocRef = doc(db, 'users', cred.user.uid);
+          const profilePayload = buildCreateProfilePayload({
+            uid: cred.user.uid,
+            email: cred.user.email || cleanEmail,
+            characterName,
+            role,
+            phone,
+            bio,
+            timestamp: serverTimestamp()
+          });
+          try {
+            await setDoc(userDocRef, profilePayload);
+          } catch (err) {
+            throw handleFirestoreError(err, OperationType.CREATE, profilePath);
+          }
+
+          populateDashboardFromProfile(cred.user, profilePayload);
+
+          if (serverName) {
+            const savedName = await saveServerSelectionForUser(cred.user.uid, serverName);
+            updateServerButtons(savedName);
+          }
+
+          return { user: cred.user, emailVerificationSent };
+        } finally {
+          registrationInProgress = false;
+        }
+      };
+
+      window.__signInTheftUser = async (email, password, stayLoggedIn = true, serverName = null) => {
         try {
           await setPersistence(auth, stayLoggedIn ? browserLocalPersistence : browserSessionPersistence);
         } catch {
           // Proceed with default Firebase persistence if restricted by browser storage policy
         }
-        return signInWithEmailAndPassword(auth, email, password);
+        const cred = await signInWithEmailAndPassword(auth, String(email || '').trim(), password);
+        if (serverName && cred.user) {
+          const savedName = await saveServerSelectionForUser(cred.user.uid, serverName);
+          updateServerButtons(savedName);
+        }
+        return cred;
       };
 
       // Nav click
@@ -1209,6 +1425,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           loginForm.style.display = 'none';
           registerForm.style.display = 'none';
           forgotForm.style.display = 'grid';
+          authError.style.color = '#ff6b6b';
           authError.textContent = '';
         });
       }
@@ -1216,6 +1433,8 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         backToLogin.addEventListener('click', () => {
           forgotForm.style.display = 'none';
           loginForm.style.display = 'grid';
+          authError.style.color = '#ff6b6b';
+          authError.textContent = '';
         });
       }
 
@@ -1224,7 +1443,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         currentUser = user;
         if (user) {
           if (navAccountBtn) navAccountBtn.textContent = 'Dashboard';
-          authModal.style.display = 'none';
+          if (authModal) authModal.style.display = 'none';
 
           // Check email verification
           if (user.emailVerified) {
@@ -1239,32 +1458,28 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             resendVerifyBtn.style.display = 'inline-block';
           }
 
+          if (registrationInProgress) return;
+
           // Load profile from Firestore
+          const profilePath = `users/${user.uid}`;
           try {
             const userDocRef = doc(db, 'users', user.uid);
             const userSnap = await getDoc(userDocRef);
             if (userSnap.exists()) {
-              const data = userSnap.data();
-              $('dash-charname').value = data.characterName || '';
-              $('dash-role').value = data.role || 'civilian';
-              $('dash-phone').value = data.phone || '';
-              $('dash-email').value = user.email || '';
-              $('dash-bio').value = data.bio || '';
+              populateDashboardFromProfile(user, userSnap.data());
             } else {
-              // Create default profile
-              const defaultProfile = {
+              // Create default profile (allowed before email verification; never sets staffRole)
+              const defaultProfile = buildCreateProfilePayload({
                 uid: user.uid,
-                email: user.email,
+                email: user.email || '',
                 characterName: user.displayName || 'New Citizen',
                 role: 'civilian',
                 phone: '',
                 bio: '',
-                createdAt: serverTimestamp(),
-                updatedAt: serverTimestamp()
-              };
+                timestamp: serverTimestamp()
+              });
               await setDoc(userDocRef, defaultProfile);
-              $('dash-charname').value = defaultProfile.characterName;
-              $('dash-email').value = user.email;
+              populateDashboardFromProfile(user, defaultProfile);
             }
 
             // Load server selection
@@ -1275,59 +1490,47 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
               updateServerButtons(selData.serverName);
             }
           } catch (err) {
-            console.error('Error loading profile:', err);
+            handleFirestoreError(err, OperationType.GET, profilePath);
           }
         } else {
           if (navAccountBtn) navAccountBtn.textContent = 'Account';
         }
       });
 
-      // Login handler
+      // Login handler (#auth-modal)
       if (loginForm) {
         loginForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          authError.style.color = '#ff6b6b';
           authError.textContent = '';
           try {
-            await signInWithEmailAndPassword(auth, $('login-email').value, $('login-password').value);
+            await window.__signInTheftUser($('login-email').value, $('login-password').value, true);
           } catch (err) {
-            authError.textContent = err.message;
+            authError.textContent = formatFirebaseAuthError(err);
           }
         });
       }
 
-      // Register handler
+      // Register handler (#auth-modal)
       if (registerForm) {
         registerForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          authError.style.color = '#ff6b6b';
           authError.textContent = '';
           try {
-            const email = $('reg-email').value;
-            const password = $('reg-password').value;
-            const charName = $('reg-charname').value;
-            const role = $('reg-role').value;
-            const phone = $('reg-phone').value;
-            const bio = $('reg-bio').value;
-
-            const cred = await createUserWithEmailAndPassword(auth, email, password);
-            await sendEmailVerification(cred.user);
-
-            // Save profile in Firestore
-            const userDocRef = doc(db, 'users', cred.user.uid);
-            await setDoc(userDocRef, {
-              uid: cred.user.uid,
-              email: email,
-              characterName: charName,
-              role: role,
-              phone: phone,
-              bio: bio,
-              createdAt: serverTimestamp(),
-              updatedAt: serverTimestamp()
+            await window.__registerTheftUser({
+              email: $('reg-email').value,
+              password: $('reg-password').value,
+              characterName: $('reg-charname').value,
+              role: 'civilian',
+              phone: '',
+              bio: ''
             });
 
             authModal.style.display = 'none';
             dashboardModal.style.display = 'flex';
           } catch (err) {
-            authError.textContent = err.message;
+            authError.textContent = formatFirebaseAuthError(err);
           }
         });
       }
@@ -1338,12 +1541,12 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           e.preventDefault();
           authError.textContent = '';
           try {
-            await sendPasswordResetEmail(auth, $('forgot-email').value);
+            await sendPasswordResetEmail(auth, $('forgot-email').value.trim());
             authError.style.color = '#35d46a';
             authError.textContent = 'Password reset email sent! Check your inbox.';
           } catch (err) {
             authError.style.color = '#ff6b6b';
-            authError.textContent = err.message;
+            authError.textContent = formatFirebaseAuthError(err);
           }
         });
       }
@@ -1356,7 +1559,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
               await sendEmailVerification(auth.currentUser);
               verifyStatusText.textContent = 'Verification email resent! Check your inbox.';
             } catch (err) {
-              alert(err.message);
+              verifyStatusText.textContent = formatFirebaseAuthError(err);
             }
           }
         });
@@ -1367,21 +1570,42 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         profileForm.addEventListener('submit', async (e) => {
           e.preventDefault();
           if (!currentUser) return;
+          dashMsg.style.color = '#d4af37';
           dashMsg.textContent = 'Saving...';
+          const profilePath = `users/${currentUser.uid}`;
           try {
             const userDocRef = doc(db, 'users', currentUser.uid);
-            await updateDoc(userDocRef, {
-              characterName: $('dash-charname').value,
-              role: $('dash-role').value,
-              phone: $('dash-phone').value,
-              bio: $('dash-bio').value,
-              updatedAt: serverTimestamp()
-            });
+            const snap = await getDoc(userDocRef);
+            if (snap.exists()) {
+              await updateDoc(userDocRef, buildUpdateProfilePayload({
+                characterName: $('dash-charname').value,
+                role: $('dash-role').value,
+                phone: $('dash-phone').value,
+                bio: $('dash-bio').value,
+                timestamp: serverTimestamp()
+              }));
+            } else {
+              await setDoc(userDocRef, buildCreateProfilePayload({
+                uid: currentUser.uid,
+                email: currentUser.email || '',
+                characterName: $('dash-charname').value,
+                role: $('dash-role').value,
+                phone: $('dash-phone').value,
+                bio: $('dash-bio').value,
+                timestamp: serverTimestamp()
+              }));
+            }
+            dashMsg.style.color = '#35d46a';
             dashMsg.textContent = 'Profile updated successfully!';
-            setTimeout(() => dashMsg.textContent = '', 3000);
+            setTimeout(() => {
+              if (dashMsg.textContent === 'Profile updated successfully!') {
+                dashMsg.textContent = '';
+              }
+            }, 3000);
           } catch (err) {
+            handleFirestoreError(err, OperationType.UPDATE, profilePath);
             dashMsg.style.color = '#ff6b6b';
-            dashMsg.textContent = err.message;
+            dashMsg.textContent = err instanceof Error ? err.message : 'Failed to save profile.';
           }
         });
       }
@@ -1392,17 +1616,21 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         btn.addEventListener('click', async () => {
           if (!currentUser) return;
           const serverName = btn.dataset.server;
+          dashMsg.style.color = '#d4af37';
+          dashMsg.textContent = 'Saving server preference...';
           try {
-            const selDocRef = doc(db, 'users', currentUser.uid, 'serverSelection', 'current');
-            await setDoc(selDocRef, {
-              userId: currentUser.uid,
-              serverName: serverName,
-              status: serverName.includes('Whitelist') ? 'whitelist' : 'public',
-              selectedAt: serverTimestamp()
-            });
-            updateServerButtons(serverName);
+            const savedName = await saveServerSelectionForUser(currentUser.uid, serverName);
+            updateServerButtons(savedName);
+            dashMsg.style.color = '#35d46a';
+            dashMsg.textContent = 'Preferred server updated!';
+            setTimeout(() => {
+              if (dashMsg.textContent === 'Preferred server updated!') {
+                dashMsg.textContent = '';
+              }
+            }, 3000);
           } catch (err) {
-            alert('Failed to save server selection: ' + err.message);
+            dashMsg.style.color = '#ff6b6b';
+            dashMsg.textContent = 'Failed to save server selection: ' + (err instanceof Error ? err.message : String(err));
           }
         });
       });
@@ -1429,6 +1657,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         });
       }
 
+      // Expose read-only debug hooks only for Firebase module state? No debug UI; keep clean.
     } catch (e) {
       console.error('Failed to initialize Firebase in app:', e);
     }
