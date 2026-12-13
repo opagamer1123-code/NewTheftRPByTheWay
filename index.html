@@ -185,6 +185,9 @@ h1,h2,h3,.panel>summary,.done{color:var(--ink)}
 
 body, p, span, label, a:not(.btn), h1, h2, h3, h4, h5, h6, .muted, .card p, details p { color: #ffffff !important; }
 .side a, .side .btn{background:#30363D !important;color:#ffffff !important;border:1px solid #484f58 !important;border-radius:8px !important;padding:8px 14px !important;}
+.dash-signout-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(239,68,68,0.14);border:1px solid rgba(248,113,113,0.55);color:#ff9494 !important;font-family:var(--body, 'Inter', system-ui, sans-serif);font-size:0.9rem;font-weight:700;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease;}
+.dash-signout-btn:hover{background:rgba(239,68,68,0.26);border-color:#f87171;color:#ffffff !important;}
+.dash-signout-btn:focus-visible{outline:2px solid #f87171;outline-offset:2px;}
 /* GTA V Promotional Car Selection Banner */
 .cars.cars-promo{position:relative;text-align:center;border-radius:clamp(24px,3.2vw,40px);padding:clamp(28px,4vw,44px) clamp(16px,2.8vw,32px) clamp(26px,3vw,36px);background:linear-gradient(180deg,rgba(45,14,94,0.44) 0%,rgba(88,28,168,0.18) 46%,rgba(19,7,42,0.92) 100%),url('/assets/aistudio/gta_purple_city_bg.jpg') center 38%/cover no-repeat;border:1px solid rgba(196,145,255,0.35);box-shadow:0 28px 64px rgba(10,4,26,0.62),inset 0 1px 0 rgba(255,255,255,0.18);overflow:hidden;isolation:isolate}
 .cars.cars-promo::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 68% 58% at 50% 54%,rgba(216,70,239,0.28) 0%,rgba(124,58,237,0.12) 52%,transparent 78%);pointer-events:none;z-index:1}
@@ -1059,6 +1062,10 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     <form id="login-form" style="display:grid; gap:12px; background:none; border:0; padding:0;">
       <label>Email <input type="email" id="login-email" required placeholder="player@example.com"></label>
       <label>Password <input type="password" id="login-password" required placeholder="••••••••"></label>
+      <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; cursor:pointer; user-select:none;">
+        <input type="checkbox" id="login-stay" checked style="width:16px; height:16px; accent-color:#D4AF37; margin:0;">
+        <span>Stay logged in</span>
+      </label>
       <button type="submit" class="btn" style="width:100%; margin-top:6px;">Sign In</button>
       <p style="text-align:center; margin:4px 0 0;"><a href="javascript:void(0);" id="forgot-pw-link" style="color:#D4AF37; font-size:0.9rem;">Forgot password?</a></p>
     </form>
@@ -1090,19 +1097,6 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #3d3620; padding-bottom:12px;">
       <h2 style="font-family:var(--head); color:#D4AF37; margin:0;">Player Dashboard</h2>
-      <button type="button" id="logout-btn" class="btn ghost" style="padding:6px 14px; font-size:0.85rem;">Sign Out</button>
-    </div>
-
-    <!-- Email Verification Banner -->
-    <div id="verify-banner" style="background:#2e2510; border:1px dashed #D4AF37; border-radius:10px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; gap:12px;">
-      <span id="verify-status-text" style="font-size:0.9rem; color:#f3eedf;">Checking email verification...</span>
-      <button type="button" id="resend-verify-btn" class="btn" style="padding:6px 12px; font-size:0.8rem; white-space:nowrap;">Resend Verification</button>
-    </div>
-
-    <!-- Server Status Indicator -->
-    <div id="db-status-row" style="font-size:0.85rem; color:#d4af37; display:flex; align-items:center; gap:6px;">
-      <span id="db-status-dot" style="width:8px; height:8px; background:#d4af37; border-radius:50%; display:inline-block;"></span>
-      <span id="db-status-text">Checking database connection...</span>
     </div>
 
     <!-- Player Profile Edit Form -->
@@ -1140,9 +1134,14 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         <button type="button" class="btn ghost server-choice" data-server="Theft East (Priority)" style="flex:1; min-width:180px;">East (Priority)</button>
       </div>
       <p id="selected-server-display" style="font-size:0.9rem; color:#D4AF37; margin:4px 0 0; font-weight:600;"></p>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:6px;">
+        <button type="button" id="logout-btn" class="dash-signout-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </button>
+        <div id="dash-msg" style="color:#35d46a; font-size:0.9rem; min-height:20px;"></div>
+      </div>
     </div>
-
-    <div id="dash-msg" style="color:#35d46a; font-size:0.9rem; text-align:center; min-height:20px;"></div>
   </div>
 </div>
 
@@ -1179,6 +1178,10 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     buildServerSelectionWrite,
     formatFirebaseAuthError
   } from '/auth-account-helpers.js';
+  import {
+    resolvePersistenceMode,
+    buildForumUserViewModel
+  } from '/forum-auth-session.js';
 
   const OperationType = {
     CREATE: 'create',
@@ -1326,6 +1329,13 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       };
 
       let registrationInProgress = false;
+      let currentProfileData = null;
+
+      function emitForumAuthState(authUser, profileData = null) {
+        const vm = buildForumUserViewModel({ authUser, profileData });
+        window.__theftForumAuthUser = vm;
+        window.dispatchEvent(new CustomEvent('theft-auth-changed', { detail: vm }));
+      }
 
       function populateDashboardFromProfile(user, data) {
         if ($('dash-charname')) $('dash-charname').value = data.characterName || '';
@@ -1350,6 +1360,11 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         const cleanEmail = String(email || '').trim();
         registrationInProgress = true;
         try {
+          try {
+            await setPersistence(auth, browserLocalPersistence);
+          } catch {
+            // Proceed with default Firebase persistence if restricted by browser storage policy
+          }
           const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
 
           let emailVerificationSent = false;
@@ -1377,7 +1392,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             throw handleFirestoreError(err, OperationType.CREATE, profilePath);
           }
 
+          currentProfileData = { ...profilePayload };
           populateDashboardFromProfile(cred.user, profilePayload);
+          emitForumAuthState(cred.user, currentProfileData);
 
           if (serverName) {
             const savedName = await saveServerSelectionForUser(cred.user.uid, serverName);
@@ -1391,8 +1408,11 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       };
 
       window.__signInTheftUser = async (email, password, stayLoggedIn = true, serverName = null) => {
+        const persistence = resolvePersistenceMode(stayLoggedIn) === 'local'
+          ? browserLocalPersistence
+          : browserSessionPersistence;
         try {
-          await setPersistence(auth, stayLoggedIn ? browserLocalPersistence : browserSessionPersistence);
+          await setPersistence(auth, persistence);
         } catch {
           // Proceed with default Firebase persistence if restricted by browser storage policy
         }
@@ -1402,6 +1422,11 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           updateServerButtons(savedName);
         }
         return cred;
+      };
+
+      window.__signOutTheftUser = async () => {
+        await signOut(auth);
+        if (dashboardModal) dashboardModal.style.display = 'none';
       };
 
       // Nav click
@@ -1445,20 +1470,27 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           if (navAccountBtn) navAccountBtn.textContent = 'Dashboard';
           if (authModal) authModal.style.display = 'none';
 
-          // Check email verification
-          if (user.emailVerified) {
-            verifyBanner.style.background = '#1a3a24';
-            verifyBanner.style.borderColor = '#35d46a';
-            verifyStatusText.textContent = 'Email address verified successfully.';
-            resendVerifyBtn.style.display = 'none';
-          } else {
-            verifyBanner.style.background = '#3e2e10';
-            verifyBanner.style.borderColor = '#D4AF37';
-            verifyStatusText.textContent = 'Email not verified. Please check your inbox for the verification link.';
-            resendVerifyBtn.style.display = 'inline-block';
+          // Check email verification (if banner exists)
+          if (verifyBanner && verifyStatusText && resendVerifyBtn) {
+            if (user.emailVerified) {
+              verifyBanner.style.background = '#1a3a24';
+              verifyBanner.style.borderColor = '#35d46a';
+              verifyStatusText.textContent = 'Email address verified successfully.';
+              resendVerifyBtn.style.display = 'none';
+            } else {
+              verifyBanner.style.background = '#3e2e10';
+              verifyBanner.style.borderColor = '#D4AF37';
+              verifyStatusText.textContent = 'Email not verified. Please check your inbox for the verification link.';
+              resendVerifyBtn.style.display = 'inline-block';
+            }
           }
 
-          if (registrationInProgress) return;
+          if (registrationInProgress) {
+            return;
+          }
+
+          // Emit authenticated state immediately so UI swaps cleanly on persisted session restore
+          emitForumAuthState(user, currentProfileData);
 
           // Load profile from Firestore
           const profilePath = `users/${user.uid}`;
@@ -1466,7 +1498,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             const userDocRef = doc(db, 'users', user.uid);
             const userSnap = await getDoc(userDocRef);
             if (userSnap.exists()) {
-              populateDashboardFromProfile(user, userSnap.data());
+              currentProfileData = userSnap.data();
+              populateDashboardFromProfile(user, currentProfileData);
+              emitForumAuthState(user, currentProfileData);
             } else {
               // Create default profile (allowed before email verification; never sets staffRole)
               const defaultProfile = buildCreateProfilePayload({
@@ -1479,7 +1513,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
                 timestamp: serverTimestamp()
               });
               await setDoc(userDocRef, defaultProfile);
-              populateDashboardFromProfile(user, defaultProfile);
+              currentProfileData = { ...defaultProfile };
+              populateDashboardFromProfile(user, currentProfileData);
+              emitForumAuthState(user, currentProfileData);
             }
 
             // Load server selection
@@ -1493,7 +1529,9 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             handleFirestoreError(err, OperationType.GET, profilePath);
           }
         } else {
+          currentProfileData = null;
           if (navAccountBtn) navAccountBtn.textContent = 'Account';
+          emitForumAuthState(null, null);
         }
       });
 
@@ -1503,8 +1541,10 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           e.preventDefault();
           authError.style.color = '#ff6b6b';
           authError.textContent = '';
+          const stayLoggedIn = $('login-stay') ? $('login-stay').checked : true;
           try {
-            await window.__signInTheftUser($('login-email').value, $('login-password').value, true);
+            await window.__signInTheftUser($('login-email').value, $('login-password').value, stayLoggedIn);
+            if ($('login-password')) $('login-password').value = '';
           } catch (err) {
             authError.textContent = formatFirebaseAuthError(err);
           }
@@ -1577,15 +1617,17 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             const userDocRef = doc(db, 'users', currentUser.uid);
             const snap = await getDoc(userDocRef);
             if (snap.exists()) {
-              await updateDoc(userDocRef, buildUpdateProfilePayload({
+              const updatePayload = buildUpdateProfilePayload({
                 characterName: $('dash-charname').value,
                 role: $('dash-role').value,
                 phone: $('dash-phone').value,
                 bio: $('dash-bio').value,
                 timestamp: serverTimestamp()
-              }));
+              });
+              await updateDoc(userDocRef, updatePayload);
+              currentProfileData = { ...(snap.data() || {}), ...updatePayload };
             } else {
-              await setDoc(userDocRef, buildCreateProfilePayload({
+              const createPayload = buildCreateProfilePayload({
                 uid: currentUser.uid,
                 email: currentUser.email || '',
                 characterName: $('dash-charname').value,
@@ -1593,8 +1635,11 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
                 phone: $('dash-phone').value,
                 bio: $('dash-bio').value,
                 timestamp: serverTimestamp()
-              }));
+              });
+              await setDoc(userDocRef, createPayload);
+              currentProfileData = { ...createPayload };
             }
+            emitForumAuthState(currentUser, currentProfileData);
             dashMsg.style.color = '#35d46a';
             dashMsg.textContent = 'Profile updated successfully!';
             setTimeout(() => {
@@ -1663,7 +1708,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     }
   }
 
-  initFirebase();
+  window.__theftFirebaseReady = initFirebase();
 </script>
 
 
@@ -1698,7 +1743,8 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       box-sizing: border-box;
       font-family: 'Space Grotesk', system-ui, sans-serif;
       position: relative;
-      overflow: hidden;
+      z-index: 40;
+      overflow: visible;
     }
     #forum-nav .forum-nav-brand {
       position: relative;
@@ -3377,6 +3423,350 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       font-size: 0.84rem;
       color: #a9b4c2 !important;
     }
+    #forum-login-page .forum-loginpage-signedin {
+      padding: 22px 20px;
+      display: grid;
+      gap: 14px;
+      text-align: center;
+    }
+    #forum-login-page .forum-loginpage-signedin-text {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #dbe4f0 !important;
+    }
+    #forum-login-page .forum-loginpage-signedin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    #forum-login-page .forum-loginpage-signedin-actions .forum-loginpage-btn {
+      width: auto;
+      min-width: 120px;
+      flex: 1 1 120px;
+    }
+    #forum-login-page .forum-loginpage-btn--ghost {
+      background: #232c3d;
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    #forum-login-page .forum-loginpage-btn--ghost:hover {
+      background: #2d384d;
+    }
+    /* Signed-in Forum Top Navbar Controls */
+    #forum-nav .forum-nav-auth-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+    #forum-nav .forum-nav-auth-controls[hidden],
+    #forum-nav .forum-nav-login[hidden],
+    #forum-nav .forum-nav-register[hidden] {
+      display: none !important;
+    }
+    #forum-nav .forum-nav-popover-anchor {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    #forum-nav .forum-nav-user-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.10) !important;
+      border-radius: 6px !important;
+      padding: 4px 10px 4px 5px;
+      color: #ffffff !important;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+    #forum-nav .forum-nav-user-btn:hover {
+      background: rgba(255, 255, 255, 0.10) !important;
+      border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+    #forum-nav .forum-nav-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2577c1, #1a4d84);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      flex-shrink: 0;
+    }
+    #forum-nav .forum-nav-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #forum-nav .forum-nav-username {
+      max-width: 132px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: #ffffff !important;
+    }
+    @media (max-width: 520px) {
+      #forum-nav .forum-nav-username {
+        max-width: 84px;
+      }
+      #forum-nav .forum-nav-dropdown {
+        min-width: 204px;
+      }
+    }
+    #forum-nav .forum-nav-caret {
+      width: 13px;
+      height: 13px;
+      opacity: 0.78;
+      flex-shrink: 0;
+    }
+    #forum-nav .forum-nav-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent !important;
+      color: #e4ebf5 !important;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    #forum-nav .forum-nav-icon-btn:hover,
+    #forum-nav .forum-nav-icon-btn[aria-expanded="true"] {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #ffffff !important;
+    }
+    #forum-nav .forum-nav-icon-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+    #forum-nav .forum-nav-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 224px;
+      background: #171d2a;
+      border: 1px solid rgba(110, 144, 188, 0.24);
+      border-radius: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.52);
+      z-index: 950;
+      overflow: hidden;
+    }
+    #forum-nav .forum-nav-dropdown[hidden] {
+      display: none !important;
+    }
+    #forum-nav .forum-nav-dropdown-head {
+      padding: 10px 14px;
+      background: #121722;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #dbe4f0 !important;
+    }
+    #forum-nav .forum-nav-dropdown-empty {
+      padding: 14px;
+      font-size: 0.82rem;
+      color: #9ba8b9 !important;
+      margin: 0;
+    }
+    #forum-nav .forum-nav-dropdown-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 14px;
+      border: 0;
+      background: transparent;
+      color: #e6edf6 !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease;
+    }
+    #forum-nav .forum-nav-dropdown-item:hover {
+      background: rgba(37, 119, 193, 0.22);
+    }
+    #forum-nav .forum-nav-dropdown-item--danger {
+      color: #ff8a8a !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    #forum-nav .forum-nav-dropdown-item--danger:hover {
+      background: rgba(239, 68, 68, 0.18);
+    }
+    /* Signed-in Sidebar User Profile Widget (replaces #forum-login-widget) */
+    #forum-login-widget[hidden],
+    #forum-profile-widget[hidden] {
+      display: none !important;
+    }
+    #forum-profile-widget {
+      width: 100%;
+      background: #1a2130;
+      border: 1px solid rgba(110, 144, 188, 0.18);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      box-sizing: border-box;
+    }
+    #forum-profile-widget .forum-profile-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px;
+      background: #141a26;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    #forum-profile-widget .forum-profile-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2577c1, #194575);
+      border: 2px solid rgba(121, 184, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      flex-shrink: 0;
+    }
+    #forum-profile-widget .forum-profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    #forum-profile-widget .forum-profile-identity {
+      min-width: 0;
+      display: grid;
+      gap: 5px;
+    }
+    #forum-profile-widget .forum-profile-name {
+      margin: 0;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    #forum-profile-widget .forum-profile-name:hover {
+      color: #79b8ff !important;
+    }
+    #forum-profile-widget .forum-profile-role {
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(37, 119, 193, 0.22);
+      border: 1px solid rgba(92, 168, 240, 0.35);
+      color: #8cc4ff !important;
+    }
+    #forum-profile-widget .forum-profile-role[data-role="owner"] {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: rgba(212, 175, 55, 0.45);
+      color: #f4d36e !important;
+    }
+    #forum-profile-widget .forum-profile-role[data-role="admin"] {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #fca5a5 !important;
+    }
+    #forum-profile-widget .forum-profile-role[data-role="helper"],
+    #forum-profile-widget .forum-profile-role[data-role="police_leader"] {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: #6ee7b7 !important;
+    }
+    #forum-profile-widget .forum-profile-stats {
+      margin: 0;
+      padding: 12px 16px;
+      display: grid;
+      gap: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    #forum-profile-widget .forum-profile-stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    #forum-profile-widget .forum-profile-stat-label {
+      color: #9ba8b9 !important;
+      font-weight: 500;
+    }
+    #forum-profile-widget .forum-profile-stat-val {
+      margin: 0;
+      color: #ffffff !important;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    #forum-profile-widget .forum-profile-actions {
+      padding: 12px 16px 15px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    #forum-profile-widget .forum-profile-btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: #2577c1;
+      color: #ffffff !important;
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+    #forum-profile-widget .forum-profile-btn:hover {
+      background: #2e88d9;
+      transform: translateY(-1px);
+    }
+    #forum-profile-widget .forum-profile-btn--logout {
+      background: #252e3f;
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #e6edf6 !important;
+    }
+    #forum-profile-widget .forum-profile-btn--logout:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #ffffff !important;
+    }
   </style>
   <header id="forum-nav" aria-label="Forum Navigation">
     <div class="forum-nav-brand">
@@ -3390,7 +3780,39 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
       </nav>
       <div class="forum-nav-actions">
         <span id="forum-nav-login-link" class="forum-nav-login" role="link" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Log in</span>
-        <span class="forum-nav-register"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Register</span>
+        <span id="forum-nav-register-link" class="forum-nav-register" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>Register</span>
+        <div id="forum-nav-auth-controls" class="forum-nav-auth-controls" hidden>
+          <div class="forum-nav-popover-anchor">
+            <button type="button" id="forum-nav-user-btn" class="forum-nav-user-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="forum-nav-user-menu">
+              <span id="forum-nav-avatar" class="forum-nav-avatar" aria-hidden="true">TP</span>
+              <span id="forum-nav-username" class="forum-nav-username">Player</span>
+              <svg class="forum-nav-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div id="forum-nav-user-menu" class="forum-nav-dropdown" role="menu" hidden>
+              <div id="forum-nav-user-menu-role" class="forum-nav-dropdown-head">Player</div>
+              <button type="button" id="forum-nav-open-dashboard" class="forum-nav-dropdown-item" role="menuitem">Account Dashboard</button>
+              <button type="button" id="forum-nav-logout-btn" class="forum-nav-dropdown-item forum-nav-dropdown-item--danger" role="menuitem">Log out</button>
+            </div>
+          </div>
+          <div class="forum-nav-popover-anchor">
+            <button type="button" id="forum-nav-messages-btn" class="forum-nav-icon-btn" aria-label="Messages" title="Messages" aria-expanded="false" aria-controls="forum-nav-messages-menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </button>
+            <div id="forum-nav-messages-menu" class="forum-nav-dropdown" role="region" aria-label="Messages" hidden>
+              <div class="forum-nav-dropdown-head">Messages</div>
+              <p class="forum-nav-dropdown-empty">No new messages.</p>
+            </div>
+          </div>
+          <div class="forum-nav-popover-anchor">
+            <button type="button" id="forum-nav-alerts-btn" class="forum-nav-icon-btn" aria-label="Notifications" title="Notifications" aria-expanded="false" aria-controls="forum-nav-alerts-menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </button>
+            <div id="forum-nav-alerts-menu" class="forum-nav-dropdown" role="region" aria-label="Notifications" hidden>
+              <div class="forum-nav-dropdown-head">Notifications</div>
+              <p class="forum-nav-dropdown-empty">No new notifications.</p>
+            </div>
+          </div>
+        </div>
         <span class="forum-nav-search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
       </div>
     </div>
@@ -3614,6 +4036,33 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
               </div>
             </form>
           </aside>
+          <aside id="forum-profile-widget" aria-label="User Profile" hidden>
+            <div class="forum-profile-top">
+              <div id="forum-profile-avatar" class="forum-profile-avatar" aria-hidden="true">TP</div>
+              <div class="forum-profile-identity">
+                <h2 id="forum-profile-username" class="forum-profile-name" title="Open Account Dashboard">Player</h2>
+                <span id="forum-profile-role" class="forum-profile-role" data-role="player">Player</span>
+              </div>
+            </div>
+            <dl class="forum-profile-stats">
+              <div class="forum-profile-stat-row">
+                <dt class="forum-profile-stat-label">Messages</dt>
+                <dd id="forum-profile-messages" class="forum-profile-stat-val">0</dd>
+              </div>
+              <div class="forum-profile-stat-row">
+                <dt class="forum-profile-stat-label">Reaction score</dt>
+                <dd id="forum-profile-reactions" class="forum-profile-stat-val">0</dd>
+              </div>
+              <div class="forum-profile-stat-row">
+                <dt class="forum-profile-stat-label">Trophy points</dt>
+                <dd id="forum-profile-trophies" class="forum-profile-stat-val">0</dd>
+              </div>
+            </dl>
+            <div class="forum-profile-actions">
+              <button type="button" id="forum-profile-dashboard-btn" class="forum-profile-btn">Profile</button>
+              <button type="button" id="forum-profile-logout-btn" class="forum-profile-btn forum-profile-btn--logout">Log out</button>
+            </div>
+          </aside>
         </div>
       </div>
     </div>
@@ -3686,6 +4135,14 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
             <button type="button" id="forum-login-page-register-btn" class="forum-loginpage-btn">REGISTER NOW</button>
           </div>
         </form>
+        <div id="forum-login-page-signedin" class="forum-loginpage-signedin" hidden>
+          <p id="forum-login-page-signedin-text" class="forum-loginpage-signedin-text">You are signed in.</p>
+          <div class="forum-loginpage-signedin-actions">
+            <a href="#forum" class="forum-loginpage-btn" style="text-decoration:none;">Go to Forum</a>
+            <button type="button" id="forum-login-page-dash-btn" class="forum-loginpage-btn forum-loginpage-btn--ghost">Dashboard</button>
+            <button type="button" id="forum-login-page-logout-btn" class="forum-loginpage-btn forum-loginpage-btn--ghost">Log out</button>
+          </div>
+        </div>
       </section>
     </div>
   </main>
@@ -3693,6 +4150,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
 <script type="module">
   import { isForumRoute, isForumRulesRoute, shouldShowForumWelcomeBanner, getForumViewType } from '/forum-banner-visibility.js';
   import { formatFirebaseAuthError } from '/auth-account-helpers.js';
+  import { getSidebarToggleLabel } from '/forum-auth-session.js';
   import {
     readLoginHiddenPreference,
     writeLoginHiddenPreference,
@@ -3942,6 +4400,18 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     const registerBtn = document.getElementById('forum-login-register-btn');
 
     let isLoginHidden = readLoginHiddenPreference(window.localStorage);
+    let isUserSignedIn = Boolean(window.__theftForumAuthUser);
+
+    function refreshToggleA11y() {
+      if (!toggleBtn) return;
+      const a11y = getToggleAccessibilityState(isLoginHidden);
+      const label = getSidebarToggleLabel(isLoginHidden, isUserSignedIn);
+      toggleBtn.setAttribute('aria-controls', 'forum-login-widget-wrap');
+      toggleBtn.setAttribute('aria-expanded', a11y.ariaExpanded);
+      toggleBtn.setAttribute('aria-pressed', a11y.ariaPressed);
+      toggleBtn.setAttribute('aria-label', label);
+      toggleBtn.setAttribute('title', label);
+    }
 
     function applyLoginVisibility(hidden, persist) {
       isLoginHidden = Boolean(hidden);
@@ -3953,18 +4423,16 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         loginWrap.setAttribute('aria-hidden', isLoginHidden ? 'true' : 'false');
         loginWrap.inert = isLoginHidden;
       }
-      if (toggleBtn) {
-        const a11y = getToggleAccessibilityState(isLoginHidden);
-        toggleBtn.setAttribute('aria-controls', 'forum-login-widget-wrap');
-        toggleBtn.setAttribute('aria-expanded', a11y.ariaExpanded);
-        toggleBtn.setAttribute('aria-pressed', a11y.ariaPressed);
-        toggleBtn.setAttribute('aria-label', a11y.ariaLabel);
-        toggleBtn.setAttribute('title', a11y.title);
-      }
+      refreshToggleA11y();
       if (persist) {
         writeLoginHiddenPreference(window.localStorage, isLoginHidden);
       }
     }
+
+    window.addEventListener('theft-auth-changed', (e) => {
+      isUserSignedIn = Boolean(e.detail);
+      refreshToggleA11y();
+    });
 
     // Apply stored preference immediately without initial collapse flash
     if (loginWrap || bodyLayout) {
@@ -4018,25 +4486,32 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
           feedbackEl.textContent = '';
         }
 
+        if (typeof window.__signInTheftUser !== 'function' && window.__theftFirebaseReady) {
+          try { await window.__theftFirebaseReady; } catch {}
+        }
+
+        const submitBtn = document.getElementById('forum-login-submit');
+        if (submitBtn) submitBtn.disabled = true;
+
         if (typeof window.__signInTheftUser === 'function') {
           try {
             await window.__signInTheftUser(identifier, password, stayLoggedIn);
+            if (passwordInput) passwordInput.value = '';
             if (feedbackEl) {
-              feedbackEl.dataset.tone = 'success';
-              feedbackEl.textContent = 'Signed in successfully.';
-              feedbackEl.hidden = false;
-            }
-            if (typeof window.__openTheftAuthModal === 'function') {
-              window.__openTheftAuthModal('login');
+              feedbackEl.hidden = true;
+              feedbackEl.textContent = '';
             }
           } catch (err) {
             if (feedbackEl) {
               feedbackEl.dataset.tone = 'error';
-              feedbackEl.textContent = err && err.message ? err.message : 'Unable to sign in. Please check your credentials.';
+              feedbackEl.textContent = formatFirebaseAuthError(err);
               feedbackEl.hidden = false;
             }
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
           }
         } else {
+          if (submitBtn) submitBtn.disabled = false;
           const modalEmail = document.getElementById('login-email');
           if (modalEmail && identifier) modalEmail.value = identifier;
           openExistingAuthModal('login');
@@ -4179,17 +4654,17 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
         if (submitBtn) submitBtn.disabled = true;
 
         try {
+          if (typeof window.__signInTheftUser !== 'function' && window.__theftFirebaseReady) {
+            try { await window.__theftFirebaseReady; } catch {}
+          }
           if (typeof window.__signInTheftUser === 'function') {
             await window.__signInTheftUser(email, password, stayLoggedIn);
+            if (passwordInput) passwordInput.value = '';
             if (feedbackEl) {
-              feedbackEl.dataset.tone = 'success';
-              feedbackEl.textContent = 'Signed in successfully.';
-              feedbackEl.hidden = false;
+              feedbackEl.hidden = true;
+              feedbackEl.textContent = '';
             }
             window.location.hash = '#forum';
-            if (typeof window.__openTheftAuthModal === 'function') {
-              window.__openTheftAuthModal('login');
-            }
           } else {
             openExistingAuthModal('login');
           }
@@ -4206,6 +4681,176 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     }
   }
 
+  function initForumAuthSessionUI() {
+    const navLoginEl = document.getElementById('forum-nav-login-link');
+    const navRegisterEl = document.getElementById('forum-nav-register-link');
+    const navAuthControls = document.getElementById('forum-nav-auth-controls');
+    const navUserBtn = document.getElementById('forum-nav-user-btn');
+    const navUserMenu = document.getElementById('forum-nav-user-menu');
+    const navUserMenuRole = document.getElementById('forum-nav-user-menu-role');
+    const navAvatar = document.getElementById('forum-nav-avatar');
+    const navUsername = document.getElementById('forum-nav-username');
+    const navOpenDashBtn = document.getElementById('forum-nav-open-dashboard');
+    const navLogoutBtn = document.getElementById('forum-nav-logout-btn');
+    const navMessagesBtn = document.getElementById('forum-nav-messages-btn');
+    const navMessagesMenu = document.getElementById('forum-nav-messages-menu');
+    const navAlertsBtn = document.getElementById('forum-nav-alerts-btn');
+    const navAlertsMenu = document.getElementById('forum-nav-alerts-menu');
+
+    const loginWidget = document.getElementById('forum-login-widget');
+    const profileWidget = document.getElementById('forum-profile-widget');
+    const profileAvatar = document.getElementById('forum-profile-avatar');
+    const profileUsername = document.getElementById('forum-profile-username');
+    const profileRole = document.getElementById('forum-profile-role');
+    const profileMessages = document.getElementById('forum-profile-messages');
+    const profileReactions = document.getElementById('forum-profile-reactions');
+    const profileTrophies = document.getElementById('forum-profile-trophies');
+    const profileDashBtn = document.getElementById('forum-profile-dashboard-btn');
+    const profileLogoutBtn = document.getElementById('forum-profile-logout-btn');
+
+    const loginPageForm = document.getElementById('forum-login-page-form');
+    const loginPageSignedIn = document.getElementById('forum-login-page-signedin');
+    const loginPageSignedInText = document.getElementById('forum-login-page-signedin-text');
+    const loginPageDashBtn = document.getElementById('forum-login-page-dash-btn');
+    const loginPageLogoutBtn = document.getElementById('forum-login-page-logout-btn');
+
+    const popovers = [
+      { btn: navUserBtn, menu: navUserMenu },
+      { btn: navMessagesBtn, menu: navMessagesMenu },
+      { btn: navAlertsBtn, menu: navAlertsMenu }
+    ];
+
+    function closeAllPopovers(exceptMenu = null) {
+      popovers.forEach(({ btn, menu }) => {
+        if (!menu || menu === exceptMenu) return;
+        menu.hidden = true;
+        if (btn) btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+
+    popovers.forEach(({ btn, menu }) => {
+      if (!btn || !menu) return;
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = menu.hidden;
+        closeAllPopovers(willOpen ? menu : null);
+        menu.hidden = !willOpen;
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#forum-nav-auth-controls')) {
+        closeAllPopovers();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPopovers();
+    });
+
+    if (navRegisterEl) {
+      navRegisterEl.addEventListener('click', () => openExistingAuthModal('register'));
+      navRegisterEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openExistingAuthModal('register');
+        }
+      });
+    }
+
+    function renderAvatar(container, photoURL, initials, altName) {
+      if (!container) return;
+      container.textContent = '';
+      if (photoURL) {
+        const img = document.createElement('img');
+        img.src = photoURL;
+        img.alt = altName || 'User avatar';
+        img.addEventListener('error', () => {
+          container.textContent = initials || 'TP';
+        });
+        container.appendChild(img);
+      } else {
+        container.textContent = initials || 'TP';
+      }
+    }
+
+    async function performLogout() {
+      closeAllPopovers();
+      if (typeof window.__signOutTheftUser === 'function') {
+        await window.__signOutTheftUser();
+      }
+    }
+
+    if (navOpenDashBtn) {
+      navOpenDashBtn.addEventListener('click', () => {
+        closeAllPopovers();
+        openExistingAuthModal('login');
+      });
+    }
+    if (profileDashBtn) {
+      profileDashBtn.addEventListener('click', () => openExistingAuthModal('login'));
+    }
+    if (profileUsername) {
+      profileUsername.addEventListener('click', () => openExistingAuthModal('login'));
+    }
+    if (loginPageDashBtn) {
+      loginPageDashBtn.addEventListener('click', () => openExistingAuthModal('login'));
+    }
+
+    if (navLogoutBtn) navLogoutBtn.addEventListener('click', performLogout);
+    if (profileLogoutBtn) profileLogoutBtn.addEventListener('click', performLogout);
+    if (loginPageLogoutBtn) loginPageLogoutBtn.addEventListener('click', performLogout);
+
+    function applyForumAuthUI(userVm) {
+      const signedIn = Boolean(userVm);
+      closeAllPopovers();
+
+      // 1. Forum Top Navigation Bar
+      if (navLoginEl) navLoginEl.hidden = signedIn;
+      if (navRegisterEl) navRegisterEl.hidden = signedIn;
+      if (navAuthControls) navAuthControls.hidden = !signedIn;
+
+      // 2. Forum Right Sidebar (swap Login widget <-> User Profile widget)
+      if (loginWidget) loginWidget.hidden = signedIn;
+      if (profileWidget) profileWidget.hidden = !signedIn;
+
+      // 3. Dedicated #forum/login page state
+      if (loginPageForm) loginPageForm.hidden = signedIn;
+      if (loginPageSignedIn) loginPageSignedIn.hidden = !signedIn;
+
+      if (signedIn) {
+        renderAvatar(navAvatar, userVm.photoURL, userVm.initials, userVm.username);
+        if (navUsername) navUsername.textContent = userVm.username;
+        if (navUserMenuRole) navUserMenuRole.textContent = `${userVm.username} · ${userVm.roleLabel}`;
+
+        renderAvatar(profileAvatar, userVm.photoURL, userVm.initials, userVm.username);
+        if (profileUsername) profileUsername.textContent = userVm.username;
+        if (profileRole) {
+          profileRole.textContent = userVm.roleLabel;
+          profileRole.dataset.role = userVm.staffRoleKey;
+        }
+        if (profileMessages) profileMessages.textContent = String(userVm.messagesCount);
+        if (profileReactions) profileReactions.textContent = String(userVm.reactionScore);
+        if (profileTrophies) profileTrophies.textContent = String(userVm.trophyPoints);
+        if (loginPageSignedInText) {
+          loginPageSignedInText.textContent = `You are signed in as ${userVm.username} (${userVm.roleLabel}).`;
+        }
+      } else {
+        const sidebarPass = document.getElementById('forum-login-password');
+        const pagePass = document.getElementById('forum-login-page-password');
+        if (sidebarPass) sidebarPass.value = '';
+        if (pagePass) pagePass.value = '';
+      }
+    }
+
+    window.addEventListener('theft-auth-changed', (e) => {
+      applyForumAuthUI(e.detail || null);
+    });
+
+    // Apply immediately if Firebase auth state resolved before this listener attached
+    applyForumAuthUI(window.__theftForumAuthUser || null);
+  }
+
   function initForumRouter() {
     const signupBtn = document.getElementById('forum-welcome-signup-btn');
     if (signupBtn) {
@@ -4213,6 +4858,7 @@ try{navigator.clipboard.writeText($('text').textContent).then(()=>$('status').te
     }
     initForumLoginWidget();
     initForumLoginPage();
+    initForumAuthSessionUI();
     initGrandRolePlayCategory();
 
     // Wrap homepage contents once
